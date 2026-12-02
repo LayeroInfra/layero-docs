@@ -157,7 +157,7 @@ VS Code, JetBrains, Neovim. На сборку это поле не влияет.
 ### `runtime`
 
 Тип приложения, которое Layero **запускает в контейнере**: `ssr_next`,
-`node_web`, `python_web`, `streamlit`, `gradio` (двум последним нужен `app.py`). Ещё принимаются `ssr_node` и `flask`.
+`node_web`, `python_web`, `streamlit`, `gradio` (двум последним нужен `app.py`), `docker` — сборка по своему Dockerfile, бета ([подробнее](../runtime/dockerfile.md)). Ещё принимаются `ssr_node` и `flask`.
 
 Обычно Layero сам переключает проект между статикой и контейнером, когда
 узнаёт сервер: Next без `output: 'export'`, Express, Fastify, FastAPI, Flask,

@@ -159,7 +159,7 @@ with two sources of truth.
 ### `runtime`
 
 The type of an app that Layero **runs in a container**: `ssr_next`, `node_web`,
-`python_web`, `streamlit`, `gradio` (the last two require `app.py`). `ssr_node` and `flask` are accepted too.
+`python_web`, `streamlit`, `gradio` (the last two require `app.py`), `docker` — build from your own Dockerfile, beta ([details](../runtime/dockerfile.md)). `ssr_node` and `flask` are accepted too.
 
 Layero normally switches a project between static and container by itself when
 it recognises the server: Next without `output: 'export'`, Express, Fastify,
