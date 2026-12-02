@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
-title: Building from your own Dockerfile (beta)
-description: How to deploy an app in any language — Go, Java, Rust, PHP — from your own Dockerfile: when the platform picks this on its own, what the image needs and which limits apply.
+title: "Building from your own Dockerfile (beta)"
+description: "How to deploy an app in any language — Go, Java, Rust, PHP — from your own Dockerfile: when the platform picks this on its own, what the image needs and which limits apply."
 ---
 
 # Building from your own Dockerfile (beta)
