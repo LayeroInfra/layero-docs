@@ -51,8 +51,18 @@ A project that has already been built never changes its type by itself.
 ## Project variables
 
 - **At run time** they reach the container as ordinary environment variables.
-- **At build time** they are available as a secret and never end up in the
-  image or its history:
+- **At build time as `ARG` values.** A project variable with the same name as
+  an `ARG` in the Dockerfile arrives there with its value:
+
+  ```dockerfile
+  ARG API_URL
+  RUN echo "building for $API_URL" && npm run build
+  ```
+
+  Argument values stay in the image history (`docker history`), so do not pass
+  passwords or tokens this way. Reserved names — `PATH`, `HOME`, `DOCKER_*`,
+  `*_PROXY` and the like — are not passed as arguments.
+- **At build time as a secret** — never ends up in the image or its history:
 
   ```dockerfile
   RUN --mount=type=secret,id=layero_env \
@@ -68,21 +78,34 @@ Files the container writes to disk are **temporary**: they are lost on
 restart, after idling and with a new deploy. Keep data in a database and files
 in storage. Details — [Files and state](./stateless.md).
 
-## Not in the beta
+## Beta limits and what comes next
 
-- An app without an HTTP port (a background worker, a long-polling bot) does
-  not pass the start check: the platform waits for an answer on `$PORT`.
-- Like any server app, the container sleeps when idle and wakes on the first
-  request.
-- Private base images from closed registries are not supported.
+- **An app without an HTTP port** — a background worker, a long-polling bot —
+  does not pass the start check yet: the platform waits for an answer on
+  `$PORT`. Such apps arrive together with always-on containers, the next stage.
+- **The container sleeps when idle** and wakes on the first request, like any
+  server app. Always-on containers are the same next stage.
+- **Images that change file ownership or the user on start** (the official
+  `nginx` and `httpd`, images with `gosu` or `su-exec`) do not start yet: the
+  container runs without those privileges. For nginx there is
+  `nginxinc/nginx-unprivileged`, which listens on the port without root.
+- **Private base images.** Access to a private registry for `FROM` is added in
+  the project settings; a section on it will appear here once we finish
+  testing.
 
 ## If the build failed
 
-The deploy card shows the line from the failed command. Common causes:
+The deploy card shows the cause, and the build log shows the steps of your
+Dockerfile and the error line. Common causes:
 
 | Message | What to do |
 |---|---|
-| в папке проекта нет файла Dockerfile (no Dockerfile in the project folder) | Put the `Dockerfile` at the app root or set the app folder in the settings. |
+| в папке проекта нет файла Dockerfile (no Dockerfile in the project folder) | Put the `Dockerfile` at the app root or set the app folder in the settings. |
+| есть Dockerfile.prod, но собираем только по файлу с именем Dockerfile (only a file named Dockerfile is used) | Rename the file you need to `Dockerfile`. |
+| в Dockerfile ошибка в строке N (error in Dockerfile line N) | Fix the instruction on that line: usually a typo. |
+| COPY берёт файлы только из папки проекта (COPY takes files only from the project folder) | Files above the project folder (`COPY ../…`) are not in the build: move the file or make the common root the project folder. |
+| не найден файл: его нет в папке проекта или он исключён в .dockerignore (file not found or excluded in .dockerignore) | Check the `COPY` path and `.dockerignore`. |
+| не удалось скачать базовый образ (could not pull the base image) | Check the image name and tag in `FROM`. |
 | приложения на Layero работают на linux/amd64 (apps run on linux/amd64) | Remove `--platform` or set `linux/amd64`. |
-| образ получился больше 3 ГБ (image is larger than 3 GB) | A multi-stage build and a small base image. |
-| не начало принимать запросы на своём порту (did not start accepting requests) | The server crashed on start (output — at the “Starting the app” stage) or listens on another port or `127.0.0.1`: it needs `0.0.0.0` and the port from `$PORT`. |
+| образ получился больше 3 ГБ (image is larger than 3 GB) | A multi-stage build and a small base image. |
+| не начало принимать запросы на своём порту (did not start accepting requests) | The server crashed on start (output — at the “Starting the app” stage) or listens on another port or `127.0.0.1`: it needs `0.0.0.0` and the port from `$PORT`. |
