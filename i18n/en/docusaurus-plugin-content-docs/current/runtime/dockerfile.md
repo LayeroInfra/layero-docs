@@ -85,10 +85,6 @@ in storage. Details — [Files and state](./stateless.md).
   `$PORT`. Such apps arrive together with always-on containers, the next stage.
 - **The container sleeps when idle** and wakes on the first request, like any
   server app. Always-on containers are the same next stage.
-- **Images that change file ownership or the user on start** (the official
-  `nginx` and `httpd`, images with `gosu` or `su-exec`) do not start yet: the
-  container runs without those privileges. For nginx there is
-  `nginxinc/nginx-unprivileged`, which listens on the port without root.
 - **Private base images.** Access to a private registry for `FROM` is added in
   the project settings; a section on it will appear here once we finish
   testing.
