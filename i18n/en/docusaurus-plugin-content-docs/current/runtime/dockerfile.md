@@ -1,10 +1,13 @@
 ---
 sidebar_position: 4
-title: "Building from your own Dockerfile (beta)"
+sidebar_class_name: menu-beta
+sidebar_custom_props:
+  beta: true
+title: "Building from your own Dockerfile"
 description: "How to deploy an app in any language — Go, Java, Rust, PHP — from your own Dockerfile: when the platform picks this on its own, what the image needs and which limits apply."
 ---
 
-# Building from your own Dockerfile (beta)
+# Building from your own Dockerfile
 
 **If the project has a `Dockerfile`, Layero can build the image from it and run it as a server app — in Go, Java, Rust, PHP or any other language.**
 Dockerfile builds are in beta: support turns them on for an organization on request.
@@ -71,6 +74,10 @@ A project that has already been built never changes its type by itself.
 
   After you change variables, the next build rebuilds the layers that read
   them.
+
+## Project preview
+
+If the app answers the main page with text or JSON instead of HTML, the project overview, the deploy page and the project list show a card instead of a screenshot: the app type, the address, the response code and type, and the first lines of what the app returns. This is how APIs and pageless services look.
 
 ## Disk and state
 
