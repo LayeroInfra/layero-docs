@@ -104,4 +104,5 @@ Dockerfile and the error line. Common causes:
 | не удалось скачать базовый образ (could not pull the base image) | Check the image name and tag in `FROM`. |
 | приложения на Layero работают на linux/amd64 (apps run on linux/amd64) | Remove `--platform` or set `linux/amd64`. |
 | образ получился больше 3 ГБ (image is larger than 3 GB) | A multi-stage build and a small base image. |
+| не открыло порт за время запуска, хотя процесс работал (did not open the port in time, the process was running) | The server listens on another port or `127.0.0.1` (it needs `0.0.0.0` and the port from `$PORT`), or it starts slowly: Java, .NET and other heavy runtimes do not make it on the Free tier, the Pro tier helps. |
 | не начало принимать запросы на своём порту (did not start accepting requests) | The server crashed on start (output — at the “Starting the app” stage) or listens on another port or `127.0.0.1`: it needs `0.0.0.0` and the port from `$PORT`. |
