@@ -22,7 +22,7 @@ description: How much Layero databases cost — the shared Nano database in the 
 
 Legally all of this is set out in the [database
 terms](https://layero.ru/databases-terms) — an annex to the offer; version 2.2,
-published [publication date]. This page retells them and gives examples.
+published 8 December 2026. This page retells them and gives examples.
 
 ## Shared database
 

@@ -41,7 +41,7 @@ time is paid for — see [Usage and limits](../billing/usage.md#apps).
 | Free | 256 MB | 0.25 CPU |
 | Pro | up to 1 GB | up to 0.5 CPU |
 
-If you subscribed to Pro before [publication date], your app still gets up to 1 CPU.
+If you subscribed to Pro before 8 December 2026, your app still gets up to 1 CPU.
 
 You can lower the resources and the time before sleep with the `memory_mb`,
 `cpu_quota` and `idle_timeout_s` keys in [`layero.json`](../build/layero-json.md),
