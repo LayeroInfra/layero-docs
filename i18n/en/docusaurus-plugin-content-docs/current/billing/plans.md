@@ -24,7 +24,7 @@ see [When the trial ends](./lifecycle.md#when-the-trial-ends).
 | Projects | up to 5 | unlimited |
 | Builds per month | 100 | 1 000 |
 | `<project>.layero.app` address | ✅ | ✅ |
-| Apps with a server | up to 0.25 CPU and 256 MB | up to 1 CPU and 1 GB |
+| Apps with a server | up to 0.25 CPU and 256 MB | up to 0.5 CPU and 1 GB (up to 1 CPU if you subscribed to Pro before [publication date]) |
 | Search engine indexing | — | ✅ |
 | Custom domains | — | ✅ |
 | Web analytics | — | ✅ |

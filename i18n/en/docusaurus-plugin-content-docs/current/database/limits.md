@@ -12,7 +12,7 @@ description: Layero database limits — how many databases, storage and what hap
 
 | Database | How many you can have |
 |---|---|
-| Shared | one per organization, Pro only |
+| Shared | the first with Pro, further ones up to 3 for a fee |
 | Dedicated | unlimited. One is provisioned at a time: you can place the next order once the previous database is up |
 
 ## Storage

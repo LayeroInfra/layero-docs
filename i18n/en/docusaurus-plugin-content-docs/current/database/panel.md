@@ -29,8 +29,8 @@ cards. On a card:
 
 - **name** and price: «входит в тариф» (included in the plan) for a shared
   database, «N ₽/мес» (N ₽/mo) for a dedicated one;
-- **compute**: «Shared CPU» for a shared database, or cores and memory for a
-  dedicated one;
+- **compute**: «Nano» for a shared database, or the configuration (Small,
+  Medium, Large) for a dedicated one;
 - **space**: how much of the quota is used, as a bar;
 - **projects** the database is given to, and a «Подключить проект» (Connect
   project) button.
@@ -58,7 +58,7 @@ What's behind the payment rows — on
 The database at a glance:
 
 - **type** — the PostgreSQL version;
-- **configuration** — «Shared CPU · 0,5 ГБ» or cores, memory and disk;
+- **configuration** — «Nano · общий vCPU · 0,5 ГБ диска» (Nano · shared vCPU · 0.5 GB disk) or the name, memory, cores and disk of a dedicated one;
 - **space** — used out of the quota. The figure turns yellow from 75 % and
   red from 90 %;
 - **backups** — when the last one was taken.
@@ -259,9 +259,9 @@ always connect; there's no need to add them to the list.
 ## Changing the configuration
 
 For a dedicated database, cores, memory and disk are changed in the «⋮»
-menu on the overview → «Изменить конфигурацию» (Change configuration). The
-tabs are the same as at creation: «Стандартная» (Standard) and
-«Произвольная» (Custom).
+menu on the overview → «Изменить конфигурацию» (Change configuration). You can
+choose another configuration (Small, Medium, Large) or more disk in the
+current one — the disk only grows, up to 100 GB.
 
 - Changing cores or memory restarts the database, usually for half a
   minute. The dialog says so before you confirm: «перезапуск около 30 с»

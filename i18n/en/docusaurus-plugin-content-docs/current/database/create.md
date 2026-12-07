@@ -25,10 +25,10 @@ screen, with a translation in brackets.
 5. **Database type** — PostgreSQL. ClickHouse and Valkey are marked «Скоро»
    (Coming soon).
 6. **Configuration** — [shared or dedicated](#which-database-to-choose).
-7. **PostgreSQL version** — nothing to choose for a shared database; for a
-   dedicated one, any of the versions offered, the newest by default.
-8. Click «Создать базу» (Create database) if the database is shared, or
-   «Создать за N ₽/мес» (Create for N ₽/mo) if it's dedicated.
+7. **PostgreSQL version** — 18, nothing to choose.
+8. Click «Создать базу» (Create database). For a paid database the
+   «Подтверждение заказа» (Order confirmation) dialog opens: check the amount
+   and click «Оплатить и создать базу» (Pay and create database).
 
 If the dialog was opened from a project page (project → «База данных»
 (Database) → «Создать базу»), the new database is connected to that project
@@ -63,30 +63,31 @@ reveal the password with a button or reset it. More —
 
 ### Shared database
 
-The «Shared CPU» tile on the «Стандартная» (Standard) tab. The database
-lives on a shared Layero server: shared processor, 0.5 GB of space, nothing
-to choose. Click and go.
+The «Nano» tile. The database lives on a shared Layero server: shared
+processor, 0.5 GB of space, nothing to choose. Click and go.
 
-- Included in the **Pro** plan, nothing is charged for it separately.
-- **One per organization.** Once the organization has one, the tile isn't in
-  the wizard.
-- On the Free plan, the tile opens the Pro checkout.
+- **The first Nano is included in the Pro plan**, nothing is charged for it
+  separately. On the Free plan, the tile opens the Pro checkout.
+- **Each further Nano is paid**: 690 ₽ per month with Pro, 790 ₽ without Pro,
+  by the hour from the balance. Once the organization has a shared database,
+  the Nano tile shows this price. More — [Additional Nano](./pricing.md#additional-nano).
 
 ### Dedicated database
 
-A separate server just for you. The configuration is set on one of two tabs
-to the right of the «Конфигурация» (Configuration) heading:
+A separate server just for you. The configuration is chosen with a tile:
 
-- «Стандартная» (Standard) — ready-made configurations: tiles with cores,
-  memory, disk and the monthly price;
-- «Произвольная» (Custom) — three sliders: cores, memory and disk. The
-  limits and step are shown under each, and the price is calculated at
-  once.
+| Configuration | CPU and memory | Disk |
+|---|---|---|
+| Small | 0.5 CPU · 1 GB | from 8 GB |
+| Medium | 1 CPU · 2 GB | from 20 GB |
+| Large | 2 CPU · 4 GB | from 40 GB |
+
+The tile shows the monthly price. It's lower with Pro; without Pro the tile
+also shows what it would cost with Pro.
 
 A dedicated database is available **on any plan**, no Pro subscription
 needed. It is paid separately, by the hour from the organization's balance.
-Prices and how a custom configuration is calculated are on
-[Pricing](./pricing.md#dedicated-database).
+Prices are on [Pricing](./pricing.md#dedicated-database).
 
 ### Payment when ordering
 
@@ -100,7 +101,7 @@ This is not a prepayment: the money stays on the balance and goes out hour
 by hour. If it falls short, the dashboard opens a top-up with the missing
 amount filled in and brings you back to the order.
 
-By clicking «Создать» (Create), you accept the
+By clicking «Оплатить и создать базу» (Pay and create database), you accept the
 [offer](https://layero.ru/offer) and the
 [database terms](https://layero.ru/databases-terms). Details —
 [Pricing](./pricing.md#how-payment-works).
@@ -149,9 +150,9 @@ Extensions are turned on in a ready database, in the «Расширения»
 
 | What you see | What it means |
 |---|---|
-| No «Shared CPU» tile | The organization already has a shared database. Create the next one as dedicated |
-| «база с Shared CPU у организации уже есть» (the organization already has a Shared CPU database) | The CLI's answer to a second shared database — the same thing |
-| The «Shared CPU» tile opens the Pro checkout | A shared database is only part of Pro. A dedicated one can be ordered on Free too |
+| The «Nano» tile shows a price | The organization already has a shared database; the next Nano is paid |
+| «база с Shared CPU у организации уже есть» (the organization already has a Shared CPU database) | The CLI's answer to a second shared database: the CLI creates only the first one, order the next one in the dashboard |
+| The «Nano» tile opens the Pro checkout | The first shared database is only part of Pro. A dedicated one can be ordered on Free too |
 | «предыдущий инстанс ещё готовится» (the previous one is still being prepared) | Only one dedicated database is prepared at a time. Wait until the first one is ready |
 | A «не поднялся» (didn't come up) card with a reason | Creation failed and nothing was charged for it. In the card menu — «Заказать ещё раз» (Order again) |
 | Preparation takes longer than 20 minutes | Message us. After 90 minutes the order is cancelled by itself |
