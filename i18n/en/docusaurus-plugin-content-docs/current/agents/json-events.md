@@ -295,6 +295,23 @@ Result of `layero data enable`: the Data API is on for the database.
 | `reapplied` | boolean | `true` — the Data API was already on and was re-applied with `--repair` |
 | `next_action` | string | present when keys came in the event: the secret one is never shown again, the public one is in `layero data keys list` |
 
+### `always_on`
+
+Result of `layero always-on`: the project's mode and always-on tiers.
+
+| field | type | note |
+|---|---|---|
+| `project` | string | project slug |
+| `enabled` | boolean | always-on is available to the organization |
+| `active` | object \| null | the tier that is on; `null` — the app sleeps when idle |
+| `ineligible` | string \| null | why the project can't be always-on |
+| `tiers` | object[] | `tier`, `price_month` (rubles a month for this organization), `memory_mb`, `cpus`, `available`, `fits` |
+| `settings_url` | string | the project's settings in the dashboard |
+
+### `always_on_set` and `always_on_off`
+
+Result of `layero always-on on|set <tier> --confirm-price <rub>` (`tier`, `price_month`, `active`) and `layero always-on off` (`project`).
+
 ### `database_created`
 
 Result of `layero db create`. The command waits up to 90 seconds for the database to be ready and only then sends the event.
@@ -783,6 +800,11 @@ Do not write handling for codes that are not on this list.
 | `env_not_found` | No such variable | `layero env list` |
 | `nothing_to_set` | `layero env set` called without a `KEY=value` pair | `layero env set KEY=value` |
 | `bad_format` | An argument could not be parsed | The expected format is in the message |
+| `price_not_confirmed` | The order is paid and the price is not confirmed: `layero always-on on|set`, or a second shared database in `layero db create` (an extra Nano). Nothing was ordered | Repeat with `--confirm-price <rub>` — the organization's price is in `message`, the ready command in `next_action` |
+| `balance_short` | The organization's balance is short for the order | Top up the balance in the dashboard (the organization's «Billing») and repeat |
+| `always_on_unavailable` | Always-on is not available for this project: a static site, SSR or no published deploy with a server | The reason is in `message` |
+| `always_on_refused` | The platform refused always-on: no free place, the confirmed price is not the current one (`always_on_price_changed`), etc. | The reason is in `message`, the platform code in `next_action` |
+| `tier_unknown` | `layero always-on on|set` with an unknown tier | Tiers: `basic`, `plus`, `max` |
 | `domain_not_found` | The project has no such domain | `layero domains list` |
 | `domain_rejected` | The platform refused the domain | The reason is in the message |
 | `forbidden` | The token lacks the scope this operation needs | Issue a token with the required scope |
@@ -854,7 +876,7 @@ error code.
 | `1` | other | `plan_limit`, `forbidden`, `confirmation_required`, `repeated_failure`, `cli_deploys_disabled`, `username_required` and anything not in the classes below |
 | `2` | sign-in needed | `auth_required`, `auth_expired`, `auth_timeout`, `sandbox_claimed` |
 | `3` | not found | `sandbox_expired`, `project_unknown`, `project_not_found`, `org_unknown`, `database_unknown`, `env_not_found`, `domain_not_found`, `hook_not_found`, `connection_not_found`, `account_not_found`, `repo_not_found`, `claim_unknown`, `branch_without_env`, `no_deploy`, `no_deploys`, `source_not_kept`, `no_runs`, `data_key_unknown` |
-| `4` | invalid input | `invalid_type`, `invalid_choice`, `prebuilt_no_dir`, `prebuilt_no_index`, `bad_format`, `nothing_to_set`, `rollback_noop`, `sql_missing`, `branch_unsupported`, `claim_with_project`, `claim_static_only`, `provider_unknown`, `repo_format`, `token_missing`, `username_rejected`, `gb_not_supported`, `dedicated_needs_panel`, `data_key_kind`, `data_key_expiry`, `data_key_ambiguous`, `data_levels_missing`, `data_level_unknown`, `data_probe_method`, `data_probe_path`, `data_probe_query`, `data_probe_body`, `data_probe_as`, `data_probe_user_required`, `data_probe_user_invalid`, `data_probe_schema`, `data_probe_expect`, `address_required`, `source_in_repository`, `file_exists` |
+| `4` | invalid input | `invalid_type`, `invalid_choice`, `prebuilt_no_dir`, `prebuilt_no_index`, `bad_format`, `nothing_to_set`, `rollback_noop`, `sql_missing`, `branch_unsupported`, `claim_with_project`, `claim_static_only`, `provider_unknown`, `repo_format`, `token_missing`, `username_rejected`, `gb_not_supported`, `dedicated_needs_panel`, `tier_unknown`, `data_key_kind`, `data_key_expiry`, `data_key_ambiguous`, `data_levels_missing`, `data_level_unknown`, `data_probe_method`, `data_probe_path`, `data_probe_query`, `data_probe_body`, `data_probe_as`, `data_probe_user_required`, `data_probe_user_invalid`, `data_probe_schema`, `data_probe_expect`, `address_required`, `source_in_repository`, `file_exists` |
 | `5` | remote failure | `deploy_failed`, `deploy_cancelled`, `deploy_not_started`, `deploy_watch_lost`, `internal`, `oauth_unavailable`, `claimable_unavailable`, `data_probe_gateway_failed`, `storage_refused`, any `deploy_<status>` and `http_5xx` |
 
 ## Cold-start template for an agent

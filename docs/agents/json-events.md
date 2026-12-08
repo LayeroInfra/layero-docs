@@ -291,6 +291,23 @@ CLI упаковал директорию в tar.gz.
 | `reapplied` | boolean | `true` — Data API у базы уже был включён и переприменён через `--repair` |
 | `next_action` | string | есть, когда в событии пришли ключи: секретный больше не покажут, публичный — в `layero data keys list` |
 
+### `always_on`
+
+Итог `layero always-on`: режим проекта и ступени always-on.
+
+| поле | тип | примечание |
+|---|---|---|
+| `project` | string | slug проекта |
+| `enabled` | boolean | always-on доступен организации |
+| `active` | object \| null | включённая ступень; `null` — приложение засыпает при простое |
+| `ineligible` | string \| null | почему проекту нельзя always-on |
+| `tiers` | object[] | `tier`, `price_month` (₽ в месяц для этой организации), `memory_mb`, `cpus`, `available`, `fits` |
+| `settings_url` | string | настройки проекта в панели |
+
+### `always_on_set` и `always_on_off`
+
+Итог `layero always-on on|set <tier> --confirm-price <₽>` (`tier`, `price_month`, `active`) и `layero always-on off` (`project`).
+
 ### `database_created`
 
 Итог `layero db create`. Команда ждёт готовности базы до 90 секунд и только потом присылает событие.
@@ -781,6 +798,11 @@ CLI упаковал директорию в tar.gz.
 | `sql_missing` | `layero db sql` вызван без запроса | Передать запрос следом за именем базы: `layero db sql моя-база "select 1"` |
 | `gb_not_supported` | `layero db create --gb` — объём базы так не выбирается. Флаг остался ради этого отказа: раньше он молча ничего не делал | У базы из тарифа объём задан тарифом, у выделенного инстанса — диском ступени |
 | `dedicated_needs_panel` | `layero db create --cpu/--ram/--dedicated` — выделенный инстанс из терминала не заказывается: у него есть цена и заморозка денег на карте, а подтвердить сумму в терминале негде | Заказать в панели: адрес приходит в `next_action` |
+| `price_not_confirmed` | Заказ платный, а цена не подтверждена: `layero always-on on|set` или вторая общая база в `layero db create` (дополнительная Nano). Ничего не заказано | Повторить с `--confirm-price <₽>` — цена для организации в `message`, готовая команда в `next_action` |
+| `balance_short` | На балансе организации не хватает денег на заказ | Пополнить баланс в панели («Оплата» организации) и повторить |
+| `always_on_unavailable` | Always-on этому проекту недоступен: статический сайт, SSR или нет опубликованного деплоя с сервером | Причина — в `message` |
+| `always_on_refused` | Платформа отказала в always-on: нет свободного места, подтверждена не та цена (`always_on_price_changed`) и т. п. | Причина — в `message`, код платформы — в `next_action` |
+| `tier_unknown` | `layero always-on on|set` с неизвестной ступенью | Ступени: `basic`, `plus`, `max` |
 | `branch_without_env` | Для ветки ещё нет окружения | Сначала сделать пуш в эту ветку |
 | `analytics_not_connected` | Аналитика не подключена | `layero analytics connect` |
 | `no_runs` | Нет прогонов замера скорости | `layero perf check` |
@@ -846,7 +868,7 @@ CLI упаковал директорию в tar.gz.
 | `1` | прочее | `plan_limit`, `forbidden`, `confirmation_required`, `repeated_failure`, `cli_deploys_disabled`, `username_required` и всё, что не попало в классы ниже |
 | `2` | нужен вход | `auth_required`, `auth_expired`, `auth_timeout`, `sandbox_claimed` |
 | `3` | не найдено | `sandbox_expired`, `project_unknown`, `project_not_found`, `org_unknown`, `database_unknown`, `env_not_found`, `domain_not_found`, `hook_not_found`, `connection_not_found`, `account_not_found`, `repo_not_found`, `claim_unknown`, `branch_without_env`, `no_deploy`, `no_deploys`, `source_not_kept`, `no_runs`, `data_key_unknown` |
-| `4` | неверный ввод | `invalid_type`, `invalid_choice`, `prebuilt_no_dir`, `prebuilt_no_index`, `bad_format`, `nothing_to_set`, `rollback_noop`, `sql_missing`, `branch_unsupported`, `claim_with_project`, `claim_static_only`, `provider_unknown`, `repo_format`, `token_missing`, `username_rejected`, `gb_not_supported`, `dedicated_needs_panel`, `data_key_kind`, `data_key_expiry`, `data_key_ambiguous`, `data_levels_missing`, `data_level_unknown`, `data_probe_method`, `data_probe_path`, `data_probe_query`, `data_probe_body`, `data_probe_as`, `data_probe_user_required`, `data_probe_user_invalid`, `data_probe_schema`, `data_probe_expect`, `address_required`, `source_in_repository`, `file_exists` |
+| `4` | неверный ввод | `invalid_type`, `invalid_choice`, `prebuilt_no_dir`, `prebuilt_no_index`, `bad_format`, `nothing_to_set`, `rollback_noop`, `sql_missing`, `branch_unsupported`, `claim_with_project`, `claim_static_only`, `provider_unknown`, `repo_format`, `token_missing`, `username_rejected`, `gb_not_supported`, `dedicated_needs_panel`, `tier_unknown`, `data_key_kind`, `data_key_expiry`, `data_key_ambiguous`, `data_levels_missing`, `data_level_unknown`, `data_probe_method`, `data_probe_path`, `data_probe_query`, `data_probe_body`, `data_probe_as`, `data_probe_user_required`, `data_probe_user_invalid`, `data_probe_schema`, `data_probe_expect`, `address_required`, `source_in_repository`, `file_exists` |
 | `5` | удалённая ошибка | `deploy_failed`, `deploy_cancelled`, `deploy_not_started`, `deploy_watch_lost`, `internal`, `oauth_unavailable`, `claimable_unavailable`, `data_probe_gateway_failed`, `storage_refused`, любой `deploy_<status>` и `http_5xx` |
 
 ## Cold-start template для агента
