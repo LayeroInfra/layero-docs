@@ -34,7 +34,6 @@ when it writes them.
 | Tool | What it does |
 |---|---|
 | `site_status` | The site's state: latest build, address, repository and branch. Tells the site's own response from a platform page. The `path` parameter checks a specific address on the site, `wait_s` waits for a running build to finish. |
-| `project_resources` | The app's resources: whether it sleeps when idle or is always on, always-on tiers (Basic / Plus / Max) with the price for the organization, free places. Read only: turning always-on on or changing the tier — in the dashboard or `npx layero@latest always-on on <tier> --confirm-price <rub>`. |
 | `list_environments` | The project's environments — branches with addresses and the state of the latest build. |
 | `list_deploys` | Build history: status, source, time in the queue and duration. |
 | `deploy_logs` | Build and app logs. Noisy package install lines are hidden by default. |
