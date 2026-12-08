@@ -36,7 +36,30 @@ A project that has already been built never changes its type by itself.
 
 - **CLI**, once: `npx layero@latest deploy -t docker`.
 - **Dashboard** — project → “Settings” → “Build and deploy” → framework
-  “Dockerfile”. The item is shown to organizations with beta access.
+  “Dockerfile”.
+
+## Dockerfile outside the root
+
+The platform looks for `Dockerfile` at the root of the app folder. If it lives
+deeper, for example next to `docker-compose.yml`, point to it with the
+`dockerfile` key:
+
+```json title="layero.json"
+{
+  "runtime": "docker",
+  "dockerfile": "deploy/Dockerfile"
+}
+```
+
+The path is relative to the app folder. The image is still built from that
+folder, like `docker build -f deploy/Dockerfile .` or compose with
+`context: ..`: write `COPY` paths from the app root. `.dockerignore` is read
+from the root.
+
+The same key picks a file with another name: `"dockerfile": "Dockerfile.prod"`.
+
+If the Dockerfile is built from its own folder (its `COPY` paths start there),
+you don't need the key: make that folder the app folder in project settings.
 
 ## What the image needs
 
@@ -104,7 +127,9 @@ Dockerfile and the error line. Common causes:
 | Message | What to do |
 |---|---|
 | в папке проекта нет файла Dockerfile (no Dockerfile in the project folder) | Put the `Dockerfile` at the app root or set the app folder in the settings. |
-| есть Dockerfile.prod, но собираем только по файлу с именем Dockerfile (only a file named Dockerfile is used) | Rename the file you need to `Dockerfile`. |
+| есть Dockerfile.prod, но собираем только по файлу с именем Dockerfile (only a file named Dockerfile is used) | Rename the file to `Dockerfile` or point to it with the `dockerfile` key in `layero.json`. |
+| в корне папки проекта нет Dockerfile, он лежит глубже (no Dockerfile at the root, it is deeper) | Set the path in `layero.json` — the message has the ready line (see [Dockerfile outside the root](#dockerfile-outside-the-root)). |
+| в layero.json указан Dockerfile, но такого файла нет (layero.json names a Dockerfile that does not exist) | Check the path: it is relative to the app folder. |
 | в Dockerfile ошибка в строке N (error in Dockerfile line N) | Fix the instruction on that line: usually a typo. |
 | COPY берёт файлы только из папки проекта (COPY takes files only from the project folder) | Files above the project folder (`COPY ../…`) are not in the build: move the file or make the common root the project folder. |
 | не найден файл: его нет в папке проекта или он исключён в .dockerignore (file not found or excluded in .dockerignore) | Check the `COPY` path and `.dockerignore`. |
