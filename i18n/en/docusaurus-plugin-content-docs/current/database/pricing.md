@@ -10,7 +10,8 @@ description: How much Layero databases cost — the shared Nano database in the 
 
 - **The first shared Nano database is included in the Pro plan**; nothing
   extra is charged for it.
-- **Each further Nano costs 690 ₽ per month** (790 ₽ without Pro).
+- **Each further Nano costs 690 ₽ per month** (790 ₽ without Pro). On Free even
+  the first Nano is paid — 790 ₽ per month.
 - **A dedicated database costs from 1 350 ₽ per month** (from 1 500 ₽ without
   Pro) and is paid for separately from the subscription, on any plan.
 - The price depends on the organization's plan at the time of the order: it's
@@ -28,7 +29,7 @@ published 8 December 2026. This page retells them and gives examples.
 
 | What | How |
 |---|---|
-| Plan | Pro — monthly or annual. There's no shared database on Free |
+| Plan | Pro — monthly or annual. On Free Nano is paid — [790 ₽ per month](#additional-nano) |
 | Price | included in Pro |
 | How many | the first is included in Pro, further ones are [paid](#additional-nano) |
 | Space | 0.5 GB, can't be extended |
@@ -39,13 +40,13 @@ to a dedicated server — see [below](#moving-from-a-shared-database-to-a-dedica
 
 ### Additional Nano
 
-If the organization already has a shared database, you can create another one
-for a fee — the same 0.5 GB shared Nano database.
+A paid Nano is the same 0.5 GB shared database: on Pro — every one after the
+first, on Free — from the first.
 
 | What | How |
 |---|---|
 | Price | 690 ₽ per month with Pro, 790 ₽ without Pro, by the hour from the balance |
-| How many | up to 3 per organization on top of the first |
+| How many | unlimited |
 | Order | the balance holds the monthly price, or auto top-up is on |
 | End of Pro | not closed: it's paid for separately |
 
