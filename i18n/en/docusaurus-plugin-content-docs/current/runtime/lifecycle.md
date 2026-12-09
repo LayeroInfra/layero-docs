@@ -73,9 +73,10 @@ they don't sleep.
   monthly price per month. To turn the mode on, the balance must hold the
   configuration's monthly price, or auto top-up must be on. The money stays on
   the balance and is charged by the hour.
-- **The price is fixed when you turn it on.** A plan change doesn't affect it;
-  when you change the configuration, the new configuration's price for your
-  plan applies.
+- **The price follows the plan.** When the organization's plan changes, the
+  price changes from that hour; hours already charged aren't recalculated. When
+  you change the configuration, the new configuration's price for your plan
+  applies. The mode turned on before 8 December 2026 keeps its price.
 - **Hours in the mode don't use the Apps limit** (GB·h): paying for the mode
   already covers running the app.
 - **If the balance runs short**, you get an email the day before. After a day

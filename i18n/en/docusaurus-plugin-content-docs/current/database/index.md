@@ -28,10 +28,10 @@ item is in the [dashboard](https://app.layero.ru) menu, in the «Сервисы�
 | Where it lives | on a shared Layero server | on a separate server just for you |
 | Compute | shared CPU, «Nano» in the dashboard | Small, Medium or Large |
 | Space | 0.5 GB | 8 to 2 000 GB, the disk can grow |
-| Plan | Pro only | any, no subscription needed |
-| Price | the first is included in Pro, further ones 690 ₽ a month | from 1 350 ₽ a month, hourly from the balance |
-| If Pro ends | access is closed after the grace period, the database is deleted 3 days later | doesn't depend on the subscription |
-| How many | the first and up to 3 additional | as many as you need |
+| Plan | any: paid on Free | any, no subscription needed |
+| Price | the first is included in Pro, further ones 690 ₽ a month; without Pro 790 ₽ | from 1 350 ₽ a month, hourly from the balance |
+| If Pro ends | keeps working and becomes paid — 790 ₽ a month | doesn't depend on the subscription |
+| How many | unlimited | as many as you need |
 | How long to wait | under a minute | 7–13 minutes |
 | PostgreSQL version | 18 | one of those offered, the newest by default |
 | Backups | free: once a day, kept up to 7 days | paid option: 1 to 14 copies |

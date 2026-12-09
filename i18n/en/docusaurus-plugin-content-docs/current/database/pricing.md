@@ -14,16 +14,15 @@ description: How much Layero databases cost — the shared Nano database in the 
   the first Nano is paid — 790 ₽ per month.
 - **A dedicated database costs from 1 350 ₽ per month** (from 1 500 ₽ without
   Pro) and is paid for separately from the subscription, on any plan.
-- The price depends on the organization's plan at the time of the order: it's
-  lower with Pro.
+- The price depends on the organization's current plan: it's lower with Pro.
 - Money is taken **from the organization's balance by the hour** while the database runs. A calendar month never costs more than the monthly price.
-- The price is fixed when you order and doesn't change until you change the
-  configuration, even if the plan changes.
+- When the plan changes, the price changes from that hour; hours already
+  charged aren't recalculated. Databases ordered before 8 December 2026 keep their price.
 - When you delete a database, the charges simply stop.
 
 Legally all of this is set out in the [database
-terms](https://layero.ru/databases-terms) — an annex to the offer; version 2.2,
-published 8 December 2026. This page retells them and gives examples.
+terms](https://layero.ru/databases-terms) — an annex to the offer; version 2.4,
+published 9 December 2026. This page retells them and gives examples.
 
 ## Shared database
 
@@ -48,7 +47,8 @@ first, on Free — from the first.
 | Price | 690 ₽ per month with Pro, 790 ₽ without Pro, by the hour from the balance |
 | How many | unlimited |
 | Order | the balance holds the monthly price, or auto top-up is on |
-| End of Pro | not closed: it's paid for separately |
+| End of Pro | not closed, the price becomes 790 ₽ |
+| Pro purchased | the price becomes 690 ₽; if no Nano is included in Pro, the oldest paid one becomes included |
 
 If the balance runs short, an additional Nano goes the same way as a dedicated
 database — see [below](#if-the-balance-runs-short).
@@ -57,7 +57,7 @@ database — see [below](#if-the-balance-runs-short).
 
 If the subscription couldn't be renewed, Pro and the shared database keep working for the whole grace period: 5 days for a monthly subscription, 10 for a yearly one (if you subscribed before 19.11.2026 — 7 and 30 days). There is no grace period after a trial. Details — [Balance and renewal](../billing/lifecycle.md#grace-period).
 
-After the grace period, access to the shared database is closed, and 3 days after closing the database is deleted with its data. Until it's deleted, pay for Pro and access comes back. Additional Nano databases keep working — they're paid for separately. If you need the data, [download a backup](./backups.md#download-a-backup) before the grace period ends, or move the database to a dedicated one — that doesn't depend on the subscription.
+After the grace period the shared database isn't closed: from that hour it becomes paid — 790 ₽ per month, by the hour from the balance, like an [additional Nano](#additional-nano). You'll get an email about it. If the balance runs short, the database goes the usual [unpaid path](#if-the-balance-runs-short). Subscribe to Pro again and one Nano is included in the plan again. Additional Nano and dedicated databases also move to the price without Pro.
 
 ## Dedicated database
 
@@ -73,7 +73,8 @@ need a Pro subscription: a dedicated database can be ordered on Free too.
 | Large | 2 CPU · 4 GB | from 40 GB | 4 400 ₽ | 4 600 ₽ |
 
 The disk only grows, up to 100 GB. The wizard shows the exact amount before you
-press the button, and that's the amount fixed in the order. Databases ordered
+press the button; when the organization's plan changes, the price moves to the
+new plan's price from that hour. Databases ordered
 earlier in another configuration keep working and are billed as before.
 
 ### Dedicated database backups
@@ -173,7 +174,7 @@ section 10 of the [database terms](https://layero.ru/databases-terms).
 **Do I need Pro for a dedicated database?** No. A dedicated database is paid
 for separately and is available on any plan.
 
-**What happens to the shared database if I don't renew Pro?** After the grace period, access to it is closed, and 3 days later the database is deleted with its data — see [If Pro isn't renewed](#if-pro-isnt-renewed).
+**What happens to the shared database if I don't renew Pro?** After the grace period it keeps working and becomes paid — 790 ₽ per month, see [If Pro isn't renewed](#if-pro-isnt-renewed).
 
 **Can I have two shared databases?** Yes. The first is included in Pro, each
 further one is an [additional Nano](#additional-nano) for 690 ₽ per month

@@ -81,5 +81,5 @@ renewal works and what happens if payment fails — on
   Pro until the end of the paid period, then the organization moves to Free.
   You can also stop Pro at once with the «Прекратить сейчас» (Stop now) button after cancelling: the cost of the unused days goes back to the balance.
 
-Projects and domains aren't deleted when you move to Free: what Free doesn't include is suspended and comes back when you pay for Pro again. The shared database is closed and deleted 3 days later — see
+Projects and domains aren't deleted when you move to Free: what Free doesn't include is suspended and comes back when you pay for Pro again. The shared database keeps working and becomes paid — 790 ₽ per month; paid resources move to the price without Pro. See
 [What happens after moving to Free](./lifecycle.md#what-happens-after-moving-to-free).

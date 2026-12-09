@@ -6,7 +6,7 @@ description: How to top up an organization's balance and set up auto top-up, how
 
 # Balance and renewal
 
-**Pro renews from the organization's balance, and projects and domains aren't deleted when Pro ends.** The organization moves to Free, whatever Free doesn't include is suspended, and after payment it all comes back by itself. The exception is the shared database: its data is deleted, see below.
+**Pro renews from the organization's balance, and projects and domains aren't deleted when Pro ends.** The organization moves to Free, whatever Free doesn't include is suspended, and after payment it all comes back by itself. The shared database keeps working but becomes paid, see below.
 
 ## Balance
 
@@ -81,9 +81,9 @@ Only what isn't part of [Free](./plans.md) is suspended:
 - **Indexing** is turned off on every project.
 - **The "Made with Layero" label** comes back on sites where it was removed.
 - **A team organization** becomes read-only.
-- **The shared database** is closed: neither apps nor anyone from outside can connect to it. 3 days after closing, the database is deleted with its data. If you need the data, [download a backup](../database/backups.md#download-a-backup) before the grace period ends.
+- **The shared database** keeps working and from that hour becomes paid — 790 ₽ per month by the hour from the balance, see [If Pro isn't renewed](../database/pricing.md#if-pro-isnt-renewed).
 
-Dedicated databases are paid separately and don't depend on the subscription.
+Dedicated databases, additional Nano and Always On are paid for separately; from the hour of moving to Free they cost the price without Pro.
 
 A suspended project is visible in the dashboard, but its site doesn't open:
 visitors see a «Сайт временно недоступен» (Site temporarily unavailable)
