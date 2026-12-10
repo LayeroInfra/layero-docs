@@ -36,20 +36,35 @@ time is paid for — see [Usage and limits](../billing/usage.md#apps).
 
 ## Resources
 
-| Plan | Memory | CPU |
-|---|---|---|
-| Free | 256 MB | 0.25 CPU |
-| Pro | up to 1 GB | up to 0.5 CPU |
+| Configuration | Memory | CPU | Available to |
+|---|---|---|---|
+| Free | 256 MB | 0.25 CPU | any plan; a new project always starts here |
+| Pro | 1 GB | 0.5 CPU | included in the Pro plan, no extra charge |
 
-If you subscribed to Pro before 8 December 2026, your app still gets up to 1 CPU.
+If you subscribed to Pro before 8 December 2026, the Pro configuration gives 1 CPU.
+
+**A new project starts on Free, even in an organization with Pro.** The Pro
+configuration is chosen explicitly. It applies from the next deploy: a running
+app doesn't change.
+
+- **Dashboard:** project → "Settings" → "Build and deploy" → "App resources" →
+  the "Sleeps when idle" tab.
+- **CLI:** `npx layero@latest resources` shows the current configuration,
+  `npx layero@latest resources set pro` changes it. A new project can be
+  deployed with it right away: `npx layero@latest deploy --resources pro`.
+- **AI agents:** the MCP tool `project_settings` with `action: "update"` and
+  `instance_tier: "pro"`; `project_resources` shows the current configuration.
+
+Heavy stacks — Java, .NET, large Python models — usually don't start in
+256 MB: choose Pro right away.
 
 You can lower the resources and the time before sleep with the `memory_mb`,
 `cpu_quota` and `idle_timeout_s` keys in [`layero.json`](../build/layero-json.md),
 but not raise them above the plan.
 
 If the app crashes for lack of memory, the app log shows it:
-`npx layero@latest logs --runtime`. Heavy apps usually do fine with 1 GB on
-Pro.
+`npx layero@latest logs --runtime`. Heavy apps usually do fine with the Pro
+configuration — 1 GB.
 
 ## Always On
 

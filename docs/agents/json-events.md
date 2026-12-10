@@ -308,6 +308,24 @@ CLI упаковал директорию в tar.gz.
 
 Итог `layero always-on on|set <tier> --confirm-price <₽>` (`tier`, `price_month`, `active`) и `layero always-on off` (`project`).
 
+### `resources`
+
+Итог `layero resources`: ресурсы приложения, которое засыпает при простое.
+
+| поле | тип | примечание |
+|---|---|---|
+| `project` | string | slug проекта |
+| `static` | boolean | `true` — статический сайт, ресурсов приложения у него нет |
+| `mode` | string | `sleeps` — засыпает при простое, `always_on` — включён режим «Всегда включено» |
+| `instance_tier` | string | `free` (0,25 vCPU · 256 МБ, по умолчанию) или `pro` (0,5 vCPU · 1 ГБ, входит в Pro) |
+| `tiers` | object[] | `tier`, `memory_mb`, `cpus`, `current` |
+| `always_on` | object \| null | ступень always-on, пока он включён: приложение работает на ней |
+| `settings_url` | string | настройки проекта в панели |
+
+### `resources_set`
+
+Итог `layero resources set <free|pro>` и `layero deploy --resources <free|pro>`: `instance_tier`, `changed` (`false` — уже было так), `applies` (`next_deploy` — со следующего деплоя, `this_deploy` — с этого), `always_on` (ступень, если режим включён).
+
 ### `database_created`
 
 Итог `layero db create`. Команда ждёт готовности базы до 90 секунд и только потом присылает событие.
@@ -802,7 +820,8 @@ CLI упаковал директорию в tar.gz.
 | `balance_short` | На балансе организации не хватает денег на заказ | Пополнить баланс в панели («Оплата» организации) и повторить |
 | `always_on_unavailable` | Always-on этому проекту недоступен: статический сайт, SSR или нет опубликованного деплоя с сервером | Причина — в `message` |
 | `always_on_refused` | Платформа отказала в always-on: нет свободного места, подтверждена не та цена (`always_on_price_changed`) и т. п. | Причина — в `message`, код платформы — в `next_action` |
-| `tier_unknown` | `layero always-on on|set` с неизвестной ступенью | Ступени: `basic`, `plus`, `max` |
+| `tier_unknown` | `layero always-on on|set` с неизвестной ступенью или `layero resources set` / `deploy --resources` с неизвестной конфигурацией | Ступени always-on: `basic`, `plus`, `max`; конфигурации: `free`, `pro` |
+| `resources_unavailable` | `layero resources set` или `deploy --resources` для статического сайта | Ресурсы есть только у приложений с сервером: задайте тип `--type node_web \| python_web \| docker` |
 | `branch_without_env` | Для ветки ещё нет окружения | Сначала сделать пуш в эту ветку |
 | `analytics_not_connected` | Аналитика не подключена | `layero analytics connect` |
 | `no_runs` | Нет прогонов замера скорости | `layero perf check` |

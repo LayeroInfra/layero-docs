@@ -312,6 +312,24 @@ Result of `layero always-on`: the project's mode and always-on tiers.
 
 Result of `layero always-on on|set <tier> --confirm-price <rub>` (`tier`, `price_month`, `active`) and `layero always-on off` (`project`).
 
+### `resources`
+
+Result of `layero resources`: the resources of an app that sleeps when idle.
+
+| field | type | note |
+|---|---|---|
+| `project` | string | project slug |
+| `static` | boolean | `true` — a static site, it has no app resources |
+| `mode` | string | `sleeps` — sleeps when idle, `always_on` — the Always On mode is on |
+| `instance_tier` | string | `free` (0.25 vCPU · 256 MB, the default) or `pro` (0.5 vCPU · 1 GB, included in Pro) |
+| `tiers` | object[] | `tier`, `memory_mb`, `cpus`, `current` |
+| `always_on` | object \| null | the always-on tier while it is on: the app runs on it |
+| `settings_url` | string | the project settings in the dashboard |
+
+### `resources_set`
+
+Result of `layero resources set <free|pro>` and `layero deploy --resources <free|pro>`: `instance_tier`, `changed` (`false` — it already was), `applies` (`next_deploy` — from the next deploy, `this_deploy` — from this one), `always_on` (the tier, if the mode is on).
+
 ### `database_created`
 
 Result of `layero db create`. The command waits up to 90 seconds for the database to be ready and only then sends the event.
@@ -804,7 +822,8 @@ Do not write handling for codes that are not on this list.
 | `balance_short` | The organization's balance is short for the order | Top up the balance in the dashboard (the organization's «Billing») and repeat |
 | `always_on_unavailable` | Always-on is not available for this project: a static site, SSR or no published deploy with a server | The reason is in `message` |
 | `always_on_refused` | The platform refused always-on: no free place, the confirmed price is not the current one (`always_on_price_changed`), etc. | The reason is in `message`, the platform code in `next_action` |
-| `tier_unknown` | `layero always-on on|set` with an unknown tier | Tiers: `basic`, `plus`, `max` |
+| `tier_unknown` | `layero always-on on|set` with an unknown tier, or `layero resources set` / `deploy --resources` with an unknown configuration | Always-on tiers: `basic`, `plus`, `max`; configurations: `free`, `pro` |
+| `resources_unavailable` | `layero resources set` or `deploy --resources` for a static site | Only server apps have resources: set the type `--type node_web \| python_web \| docker` |
 | `domain_not_found` | The project has no such domain | `layero domains list` |
 | `domain_rejected` | The platform refused the domain | The reason is in the message |
 | `forbidden` | The token lacks the scope this operation needs | Issue a token with the required scope |

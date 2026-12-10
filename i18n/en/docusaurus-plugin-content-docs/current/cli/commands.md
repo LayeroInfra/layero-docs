@@ -84,6 +84,8 @@ In `deploys list` every build shows its source: `cli` — a folder upload,
 | `hooks list` | the project's deploy hooks |
 | `hooks create <name>` | create a hook: an address a POST to which starts a build. For CMSs, cron and external CI |
 | `hooks delete <id>` | revoke a hook; the address stops working at once |
+| `resources` | the app's resources while idle: Free (256 MB, the default) or Pro (1 GB, included in Pro) |
+| `resources set <free\|pro>` | change the configuration — no extra charge, from the next deploy; for a new project — `deploy --resources pro` |
 | `always-on` | whether the app sleeps, the Always On configurations and their prices for the organization; orders nothing |
 | `always-on on <basic\|plus> --confirm-price <₽>` | turn on Always On; without `--confirm-price` it only shows the price |
 | `always-on set <basic\|plus> --confirm-price <₽>` | change the configuration; the app restarts with the new resources |

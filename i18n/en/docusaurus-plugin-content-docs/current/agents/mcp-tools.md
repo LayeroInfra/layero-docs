@@ -27,14 +27,14 @@ when it writes them.
 | `list_sources` | Repository providers (GitHub, GitVerse, GitLab, GitFlic, SourceCraft) and which of them the organization has connected. |
 | `import_repo` ⚠️ | Create a project from a repository and start the first build. An app in a subfolder — the `root_directory` parameter, for example `apps/web`. Provider not connected — the reply links to the dashboard: a person connects the provider token. Repository already linked — the reply lists its projects. |
 | `project_create` ⚠️ | An empty project without a repository — an address for a future publish. |
-| `project_settings` ⚠️ | Read or change build settings: app folder, install and build commands, output folder, project type, the "Made with Layero" label. Shows where each value comes from. |
+| `project_settings` ⚠️ | Read or change build settings: app folder, install and build commands, output folder, project type, the "Made with Layero" label, the app configuration (`instance_tier`: `free` — 256 MB, `pro` — 1 GB, included in Pro). Shows where each value comes from. |
 
 ## Site and builds
 
 | Tool | What it does |
 |---|---|
 | `site_status` | The site's state: latest build, address, repository and branch. Tells the site's own response from a platform page. The `path` parameter checks a specific address on the site, `wait_s` waits for a running build to finish. |
-| `project_resources` | The app's resources: whether it sleeps when idle or is always on, always-on tiers (Basic / Plus / Max) with the price for the organization, free places. Read only: turning always-on on or changing the tier — in the dashboard or `npx layero@latest always-on on <tier> --confirm-price <rub>`. |
+| `project_resources` | The app's resources: whether it sleeps when idle or is always on, the configuration while idle (`instance_tier`), always-on tiers (Basic / Plus / Max) with the price for the organization, free places. Read only: change the configuration with `project_settings`; turning always-on on or changing the tier — in the dashboard or `npx layero@latest always-on on <tier> --confirm-price <rub>`. |
 | `list_environments` | The project's environments — branches with addresses and the state of the latest build. |
 | `list_deploys` | Build history: status, source, time in the queue and duration. |
 | `deploy_logs` | Build and app logs. Noisy package install lines are hidden by default. |
