@@ -28,7 +28,7 @@ description: Next.js с серверной отрисовкой, серверы
 | `python_web` | **Любое WSGI/ASGI-приложение**: Django, FastAPI, Flask, Starlette, Litestar и другие. |
 | `streamlit` | Streamlit-приложение (нужен `app.py`). |
 | `gradio` | Gradio-приложение (нужен `app.py`). |
-| `docker` | **Свой Dockerfile** — любой язык *β*, подключается по запросу. Подробности — [Сборка по своему Dockerfile](./dockerfile.md). |
+| `docker` | **Свой Dockerfile** — любой язык *β*. Подробности — [Сборка по своему Dockerfile](./dockerfile.md). |
 
 `flask` — устаревшее имя, оставленное для совместимости: это алиас
 `python_web`. Новые проекты получают `python_web`.

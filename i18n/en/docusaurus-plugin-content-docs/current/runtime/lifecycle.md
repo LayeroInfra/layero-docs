@@ -55,41 +55,12 @@ Pro.
 
 **The Always On mode keeps the app running without pauses** — it doesn't
 freeze or go to sleep. It's for long-polling bots, queue workers, schedulers
-and apps that need a fast first response. The mode is in beta.
+and apps that need a fast first response.
 
-Turn it on in the project settings: «Настройки» (Settings) → «Сборка и деплой»
-(Build and deploy) → «Ресурсы приложения» (App resources) → the «Всегда
-включено» (Always On) tab. It's available for apps with a server that have a
-published deploy. Static sites and Next.js with server rendering don't need it:
-they don't sleep.
-
-| Configuration | CPU and memory | With Pro, per month | Without Pro, per month |
-|---|---|---|---|
-| Basic | 0.25 CPU · 512 MB | 590 ₽ | 690 ₽ |
-| Plus | 0.5 CPU · 1 GB | 1 290 ₽ | 1 490 ₽ |
-| Max | 1 CPU · 2 GB | 2 190 ₽ | 2 390 ₽ |
-
-- **Paid by the hour from the organization's balance**, never more than the
-  monthly price per month. To turn the mode on, the balance must hold the
-  configuration's monthly price, or auto top-up must be on. The money stays on
-  the balance and is charged by the hour.
-- **The price follows the plan.** When the organization's plan changes, the
-  price changes from that hour; hours already charged aren't recalculated. When
-  you change the configuration, the new configuration's price for your plan
-  applies. The mode turned on before 8 December 2026 keeps its price.
-- **Hours in the mode don't use the Apps limit** (GB·h): paying for the mode
-  already covers running the app.
-- **If the balance runs short**, you get an email the day before. After a day
-  of debt the mode turns off: the app keeps running and sleeping as usual, the
-  project and data are unaffected. You can turn the mode on again with a new
-  order.
-- **If the app runs out of memory**, it restarts by itself; on frequent
-  crashes you get an email and a warning in the panel. A larger configuration
-  helps.
-- **Capacity for the mode is limited.** When it runs out, the order button is
-  unavailable.
-
-The terms are in [Appendix No. 4 to the offer](https://layero.ru/always-on-terms).
+It is paid by the hour from the organization's balance: Basic (0.25 CPU ·
+512 MB) is 590 ₽ a month with Pro, Plus (0.5 CPU · 1 GB) is 1 290 ₽. Hours in
+the mode don't use the Apps limit. How to turn it on, what happens on a crash
+and a new deploy, and the limitations — on the [Always On](./always-on.md) page.
 
 ## What it costs
 

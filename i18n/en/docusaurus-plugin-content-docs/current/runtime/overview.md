@@ -28,7 +28,7 @@ Layero runs such projects as apps with a server.
 | `python_web` | **Any WSGI/ASGI application**: Django, FastAPI, Flask, Starlette, Litestar and others. |
 | `streamlit` | A Streamlit application (needs `app.py`). |
 | `gradio` | A Gradio application (needs `app.py`). |
-| `docker` | **Your own Dockerfile** — any language *β*, on request. Details — [Building from your own Dockerfile](./dockerfile.md). |
+| `docker` | **Your own Dockerfile** — any language *β*. Details — [Building from your own Dockerfile](./dockerfile.md). |
 
 `flask` is a legacy name kept for compatibility — it is an alias of
 `python_web`. New projects get `python_web`.

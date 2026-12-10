@@ -10,7 +10,7 @@ description: "How to deploy an app in any language — Go, Java, Rust, PHP —
 # Building from your own Dockerfile
 
 **If the project has a `Dockerfile`, Layero can build the image from it and run it as a server app — in Go, Java, Rust, PHP or any other language.**
-Dockerfile builds are in beta: support turns them on for an organization on request.
+Dockerfile builds are in beta and available to all organizations.
 
 ## When the platform picks this on its own
 
@@ -108,13 +108,16 @@ Files the container writes to disk are **temporary**: they are lost on
 restart, after idling and with a new deploy. Keep data in a database and files
 in storage. Details — [Files and state](./stateless.md).
 
-## Beta limits and what comes next
+## Beta limits
 
-- **An app without an HTTP port** — a background worker, a long-polling bot —
-  does not pass the start check yet: the platform waits for an answer on
-  `$PORT`. Such apps arrive together with always-on containers, the next stage.
+- **An HTTP port is required.** At start the platform waits for an answer on
+  the port from `$PORT`. Give a background worker or a long-polling bot a small
+  handler such as `GET /health`. A mode for processes without a port is
+  planned.
 - **The container sleeps when idle** and wakes on the first request, like any
-  server app. Always-on containers are the same next stage.
+  server app. To keep it running without pauses, turn on
+  [Always On](./always-on.md). A step-by-step example is the
+  [uptime monitor](./example-uptime.mdx).
 - **Private base images.** Access to a private registry for `FROM` is added in
   the project settings; a section on it will appear here once we finish
   testing.

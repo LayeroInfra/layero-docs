@@ -1,0 +1,307 @@
+---
+sidebar_position: 5
+title: "Example: uptime monitor"
+description: "An app on your own Dockerfile that works without visitors: an uptime monitor in Go with a Postgres database and the Always On mode — step by step, in the dashboard and the CLI."
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# An app that works without visitors: building an uptime monitor
+
+*A step-by-step walkthrough of an app on Layero: your own Dockerfile, a
+Postgres database and the Always On mode. About 15 minutes.*
+
+![Layero Uptime: the status page](/img/guides/layero-uptime/status.png)
+
+Layero Uptime checks a list of addresses once a minute, keeps the history in
+Postgres, shows a status page and messages Telegram when a site goes down and
+comes back. It's written in Go and built from its own Dockerfile.
+
+The point is that the checks run **on their own**, without visitors. A
+regular app on Layero runs only while it receives requests, so a process like
+this needs the [Always On](./always-on.md) mode. Below is how it works and how
+to repeat it for your own bot, scheduler or worker.
+
+**Code:** [github.com/LayeroInfra/layero-uptime](https://github.com/LayeroInfra/layero-uptime) ·
+**Demo:** [uptime.layero.app](https://uptime.layero.app)
+
+## What you get
+
+- **A build from your own Dockerfile.** Built in an image with Go, run in
+  `distroless`: the final image holds only the binary.
+- **Background work without visitors.** The check loop doesn't stop when
+  nobody opens the page.
+- **A Postgres database** whose connection string the platform passes in.
+- **Recovery without you** after a crash, a server reboot and a new deploy.
+- **A visible difference**: the status page's timeline shows every minute the
+  app was asleep.
+
+## What you need
+
+- a Layero account and an organization with a Postgres database: one shared
+  database is included in the Pro plan, on the free plan the database is paid;
+- the mode's monthly price on the organization's balance (Basic is 590 ₽ with
+  Pro, 690 ₽ without) or auto top-up turned on;
+- Node 20+ for the CLI;
+- for notifications, a bot from [@BotFather](https://t.me/BotFather) (optional).
+
+## How it works
+
+```
+                    ┌──────────── Layero Uptime container ─────────────┐
+visitor ───GET /───▶ HTTP server: status page, /health                │
+                    │                                                  │
+                    │ loop once a minute ──GET──▶ your sites           │
+                    │        │                                         │
+                    │        └──▶ Postgres (LAYERO_DATABASE_URL)       │
+                    │        └──▶ Telegram when the state changes      │
+                    └──────────────────────────────────────────────────┘
+```
+
+One process does two things: it answers HTTP and runs the check loop. HTTP
+isn't only for the status page: at start the platform checks that the app
+answers on the port from `$PORT`. Without an answer the deploy fails — so a
+bot or a worker without a web interface needs at least `/health` too.
+
+Each step below can be done in the Layero dashboard or in the terminal — the
+result is the same.
+
+## Step 1. Create a database
+
+<Tabs groupId="panel-or-cli">
+<TabItem value="panel" label="Layero dashboard" default>
+
+Databases → Create database. One shared database is included in the Pro
+plan. If the organization already has a database, the monitor can live there
+too: its tables are named `uptime_targets` and `uptime_checks` and don't
+clash with yours.
+
+</TabItem>
+<TabItem value="cli" label="CLI">
+
+```bash
+npx layero@latest db create uptime --org my-team
+```
+
+If it isn't the organization's first database, it's paid: the CLI shows the
+price and asks you to confirm it with `--confirm-price`.
+
+</TabItem>
+</Tabs>
+
+The app creates its tables by itself on first start. Only the server gets
+rights to them: if the [Data API](../data-api/index.md) is on for the
+database, the browser doesn't see these tables.
+
+```sql
+REVOKE ALL ON uptime_targets, uptime_checks FROM PUBLIC;
+-- and the same for the anon and authenticated roles, if they exist
+```
+
+## Step 2. Deploy from the Dockerfile
+
+The Dockerfile builds the binary in an image with Go and puts it into
+`distroless` — the final image has no shell and no package manager:
+
+```dockerfile title="Dockerfile"
+FROM golang:1.25-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/uptime .
+
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=build /out/uptime /uptime
+ENV PORT=8080
+EXPOSE 8080
+USER nonroot
+ENTRYPOINT ["/uptime"]
+```
+
+The platform doesn't recognize a framework in a Go project and picks the
+Dockerfile build by itself. So that the choice doesn't depend on detection,
+the root holds `layero.json`:
+
+```json title="layero.json"
+{ "runtime": "docker" }
+```
+
+The app takes its port from `$PORT` and listens on `0.0.0.0`, as the platform
+requires — see [Building from your own Dockerfile](./dockerfile.md#what-the-image-needs).
+
+<Tabs groupId="panel-or-cli">
+<TabItem value="panel" label="Layero dashboard" default>
+
+Fork the repository, then New project → Import from a repository and pick the
+fork. The framework is detected as Dockerfile. Deploy the project, then open
+the database from step 1 and click Connect project.
+
+</TabItem>
+<TabItem value="cli" label="CLI">
+
+```bash
+git clone https://github.com/LayeroInfra/layero-uptime && cd layero-uptime
+npx layero@latest login
+npx layero@latest deploy --org my-team --name layero-uptime --address my-uptime --db uptime
+```
+
+`--db` connects the database before the build: the connection string arrives
+in `LAYERO_DATABASE_URL` right away.
+
+</TabItem>
+</Tabs>
+
+In our run it took a minute from uploading the code to the app answering:
+30 seconds to build the image, about 10 to start and check it.
+
+If the database isn't connected yet, the app doesn't crash: the home page
+explains what to do, and `/health` answers so the deploy passes the start
+check.
+
+## Step 3. Set the addresses to check
+
+The addresses go into the `TARGETS` variable, comma-separated. Variables apply
+with the next deploy.
+
+<Tabs groupId="panel-or-cli">
+<TabItem value="panel" label="Layero dashboard" default>
+
+Project → Environment variables → Add variable: `TARGETS`. Then start a new
+deploy — for example, by pushing to the repository.
+
+</TabItem>
+<TabItem value="cli" label="CLI">
+
+```bash
+npx layero@latest env set "TARGETS=https://example.com,https://example.org"
+npx layero@latest deploy
+```
+
+</TabItem>
+</Tabs>
+
+The other settings — `CHECK_INTERVAL`, `CHECK_TIMEOUT`, `STATUS_TITLE` and the
+Telegram variables — are in the [README](https://github.com/LayeroInfra/layero-uptime/blob/main/README.en.md#settings).
+
+A minute later the first results appear on the page. Until the mode is on,
+the app lives like any server app: it freezes after 20 seconds without
+requests, goes to sleep after 15 minutes, and the check loop stops with it.
+On the timeline these are grey bars — minutes without a check.
+
+## Step 4. Turn on Always On
+
+<Tabs groupId="panel-or-cli">
+<TabItem value="panel" label="Layero dashboard" default>
+
+Project → Settings → Build and deploy → App resources → the Always On tab.
+Choose Basic and confirm the price.
+
+![App resources: the Always On tab](/img/guides/layero-uptime/always-on.png)
+
+</TabItem>
+<TabItem value="cli" label="CLI">
+
+First look at the prices for your organization — the command orders nothing:
+
+```bash
+npx layero@latest always-on
+```
+
+```
+layero-uptime: засыпает при простое
+  Basic     590 ₽/мес  512 МБ · 0,25 vCPU
+  Plus    1 290 ₽/мес  1 ГБ · 0,5 vCPU
+  Max     2 190 ₽/мес  2 ГБ · 1 vCPU  скоро
+  Оплата по часам с баланса организации; цены — для этой организации.
+
+  Включить: layero always-on on basic --confirm-price 590
+```
+
+The CLI answers in Russian: "sleeps when idle", the price per month, "coming
+soon" for Max. Then turn it on, confirming the price:
+
+```bash
+npx layero@latest always-on on basic --confirm-price 590
+```
+
+```
+✓ layero-uptime: всегда включено · Basic · 590 ₽/мес
+```
+
+</TabItem>
+</Tabs>
+
+Basic is enough for the monitor: the Go process uses about 30 MB of its
+512. Turning the mode on restarts the app with the configuration's
+resources. The money isn't taken at once: it stays on the balance and is
+charged by the hour — 0.82 ₽ an hour. Details — [How it's billed](./always-on.md#how-its-billed).
+
+If the balance holds less than the monthly price and auto top-up is off, the
+CLI refuses and names the missing amount:
+
+```
+Error: balance_short
+  На балансе не хватает 590,85 ₽ на месяц работы приложения (590 ₽ в месяц).
+```
+
+## Step 5. Make sure the app doesn't sleep
+
+Wait half an hour without opening the status page, so the app gets no
+requests at all. Then count the checks per minute right in the database:
+
+```bash
+npx layero@latest db sql uptime --org my-team \
+  "select date_trunc('minute', checked_at) m, count(*) from uptime_checks
+    where checked_at > now() - interval '30 minutes' group by 1 order by 1"
+```
+
+Every minute should have checks. Without the mode there would be none after
+the first 20 seconds of silence.
+
+What else the mode does:
+
+- **a new deploy** — the platform starts the new version before stopping the
+  old one, the checks don't stop. For a few dozen seconds both versions run,
+  and a check can happen twice — harmless for a monitor, but a queue worker
+  needs a lock on the job in the database;
+- **the process crashed** — the platform starts it again after 5 seconds;
+- **the server rebooted** — the app comes back by itself.
+
+## Step 6. Telegram notifications (optional)
+
+Create a bot with [@BotFather](https://t.me/BotFather), send it any message
+and find the chat id:
+`https://api.telegram.org/bot<token>/getUpdates` → `message.chat.id`.
+
+```bash
+npx layero@latest env set TELEGRAM_BOT_TOKEN=… TELEGRAM_CHAT_ID=…
+npx layero@latest deploy
+```
+
+A message is sent when a site stops answering and when it works again.
+
+## What it costs
+
+| What | Price |
+|---|---|
+| Basic mode | 590 ₽ a month with Pro, 690 ₽ without Pro, by the hour from the balance |
+| Database | the first shared database is included in Pro |
+| Running the app | doesn't use the Apps limit: the mode's price already covers it |
+
+To turn the mode off — `npx layero@latest always-on off`: hourly charges stop
+at once, the app sleeps when idle again.
+
+## Build your own
+
+The same approach suits any process that has to work without visitors:
+
+- **A long-polling bot** — run the Telegram polling in a separate goroutine or
+  thread and answer `/health`.
+- **A queue worker** — take jobs from a table with `FOR UPDATE SKIP LOCKED`,
+  so two instances don't take the same job.
+- **A scheduler** — a timer in the process instead of an external cron.
+
+Keep the state in a database: the app's disk is temporary and is wiped on a
+new deploy and a restart — see [Files and state](./stateless.md).
