@@ -6,7 +6,7 @@ description: "Apps with a process on the server — Next.js with server renderin
 
 # Apps with a server
 
-**Layero runs not only static sites but also apps with a process on the server: APIs, backends, server rendering, bots, workers and schedulers — in Node.js, Python or any language with your own Dockerfile.** An app runs in one of two modes: it sleeps when nobody calls it, or it runs without pauses.
+**Layero runs not only static sites but also apps with a process on the server: APIs, server rendering, bots, workers and schedulers — in Node.js, Python or any language with your own Dockerfile.** An app runs in one of two modes: it sleeps when nobody calls it, or it runs without pauses.
 
 ## Two run modes
 
