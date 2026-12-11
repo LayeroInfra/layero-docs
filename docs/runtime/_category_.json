@@ -4,6 +4,6 @@
   "link": {
     "type": "generated-index",
     "slug": "/runtime",
-    "description": "Next.js с серверной отрисовкой, серверы на Node.js и Python, Streamlit и Gradio: когда они нужны, как запускаются и где хранить данные."
+    "description": "Приложения с процессом на сервере — Node.js, Python, SSR, свой Dockerfile: два режима работы (засыпает при простое или всегда включено), ресурсы и цены, запуск, файлы и пример."
   }
 }

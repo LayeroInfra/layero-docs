@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 6
 title: Files and state
 description: An app with a server has a temporary disk. What doesn't work because of that — writes to SQLite, file sessions, uploads to disk — and where to keep data, files and sessions.
 ---
@@ -12,7 +12,7 @@ database.
 
 ## Why the disk is temporary
 
-- After 48 hours without visitors the app is removed from the server, and the next start uses a clean image — see [Running and idling](./lifecycle.md).
+- After 48 hours without visitors the app is removed from the server, and the next start uses a clean image — see [Sleeps when idle](./lifecycle.md).
   What was written to disk isn't kept.
 - Every build runs in a new container with a clean disk. Don't count on a file surviving until tomorrow, even with steady traffic.
 

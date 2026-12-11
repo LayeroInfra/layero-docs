@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 7
 title: "Example: uptime monitor"
 description: "An app on your own Dockerfile that works without visitors: an uptime monitor in Go with a Postgres database and the Always On mode — step by step, in the dashboard and the CLI."
 ---
@@ -62,7 +62,7 @@ visitor ───GET /───▶ HTTP server: status page, /health            
 One process does two things: it answers HTTP and runs the check loop. HTTP
 isn't only for the status page: at start the platform checks that the app
 answers on the port from `$PORT`. Without an answer the deploy fails — so a
-bot or a worker without a web interface needs at least `/health` too.
+bot or a worker without a web interface needs a `GET /` handler too — the check hits the root address.
 
 Each step below can be done in the Layero dashboard or in the terminal — the
 result is the same.
@@ -157,7 +157,7 @@ In our run it took a minute from uploading the code to the app answering:
 30 seconds to build the image, about 10 to start and check it.
 
 If the database isn't connected yet, the app doesn't crash: the home page
-explains what to do, and `/health` answers so the deploy passes the start
+explains what to do and answers without an error, so the deploy passes the start
 check.
 
 ## Step 3. Set the addresses to check
@@ -298,7 +298,7 @@ at once, the app sleeps when idle again.
 The same approach suits any process that has to work without visitors:
 
 - **A long-polling bot** — run the Telegram polling in a separate goroutine or
-  thread and answer `/health`.
+  thread and answer `GET /`.
 - **A queue worker** — take jobs from a table with `FOR UPDATE SKIP LOCKED`,
   so two instances don't take the same job.
 - **A scheduler** — a timer in the process instead of an external cron.

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 sidebar_class_name: menu-beta
 sidebar_custom_props:
   beta: true
@@ -112,7 +112,7 @@ in storage. Details — [Files and state](./stateless.md).
 
 - **An HTTP port is required.** At start the platform waits for an answer on
   the port from `$PORT`. Give a background worker or a long-polling bot a small
-  handler such as `GET /health`. A mode for processes without a port is
+  handler on `GET /` — the start check hits the root address. A mode for processes without a port is
   planned.
 - **The container sleeps when idle** and wakes on the first request, like any
   server app. To keep it running without pauses, turn on

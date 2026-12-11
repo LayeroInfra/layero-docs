@@ -68,7 +68,7 @@
     "description": "The label for category 'Приложения с сервером' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Приложения с сервером.link.generated-index.description": {
-    "message": "Next.js with server rendering, Node.js and Python servers, Streamlit and Gradio: when you need them, how they run and where to keep data.",
+    "message": "Apps with a process on the server — Node.js, Python, SSR, your own Dockerfile: two run modes (sleeps when idle or always on), resources and prices, startup, files and an example.",
     "description": "The generated-index page description for category 'Приложения с сервером' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Скорость и аналитика": {

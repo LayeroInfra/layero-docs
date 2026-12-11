@@ -82,9 +82,9 @@ again. In the dashboard it is the «Откатить» (Roll back) button; in th
   Layero servers deliver them, and no process runs. This is the fastest
   option: the page is served at once, with no process to start.
 - **App with a server.** Next.js with server rendering, Node.js and Python
-  servers, Streamlit, Gradio, Flask. It runs as a separate process: it wakes
-  up on the first request and goes to sleep when nobody uses it.
-  See [Runtime apps](../runtime/overview.md).
+  servers, Streamlit, Gradio, your own Dockerfile. It runs as a separate
+  process in one of two modes: it sleeps when nobody uses it, or runs without
+  pauses — see [Modes and resources](../runtime/modes.md).
 
 ## The "Made with Layero" label
 

@@ -27,8 +27,9 @@ the platform builds it and serves it at `<project>.layero.app`.
 ## What else the platform does
 
 - **Apps with a server** — Next.js with server rendering, Node.js and Python
-  servers, Streamlit, Gradio. The app starts on the first request and goes to
-  sleep when nobody uses it. See [Runtime apps](./runtime/overview.md).
+  servers, Streamlit, Gradio and your own Dockerfile in any language. The app
+  sleeps when nobody uses it, or runs without pauses in the Always On mode —
+  for bots, workers and schedulers. See [Apps with a server](./runtime/overview.md).
 - **Custom domains** with automatic HTTPS — on the Pro plan.
   See [Custom domain](./addresses/custom-domains.md).
 - **Postgres databases** and the **Data API** — HTTP access to the database

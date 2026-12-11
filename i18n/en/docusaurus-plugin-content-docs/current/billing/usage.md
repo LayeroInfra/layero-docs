@@ -88,8 +88,12 @@ minute.
 
 | Configuration | Per hour awake |
 |---|---|
-| 0.25 vCPU · 256 MB | 0.25 GB·h |
-| 1 vCPU · 1 GB (Pro only) | 1 GB·h |
+| Free — 0.25 vCPU · 256 MB | 0.25 GB·h |
+| Pro — 0.5 vCPU · 1 GB (Pro plan only) | 1 GB·h |
+
+This is the "sleeps when idle" mode. Hours in the Always On mode don't count
+toward GB·h: it's paid for separately, by the hour from the balance — see
+[Modes and resources](../runtime/modes.md).
 
 An app goes to sleep no later than 15 minutes without requests, often
 sooner, and sleep time is not counted. An open connection such as a

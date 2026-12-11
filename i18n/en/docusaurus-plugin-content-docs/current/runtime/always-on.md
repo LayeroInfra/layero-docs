@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2.5
+sidebar_position: 4
 title: Always On
 description: "Always On keeps a server app running without sleep: for bots, schedulers, workers and monitoring. Basic, Plus and Max configurations, hourly billing from the balance, how to turn it on in the dashboard and the CLI, what happens on a crash and a new deploy, limitations."
 ---
@@ -9,7 +9,7 @@ description: "Always On keeps a server app running without sleep: for bots, sche
 **The Always On mode keeps a server app running without pauses: it doesn't freeze or go to sleep, even when nobody sends it requests.** You pay for the chosen configuration by the hour from the organization's balance.
 
 Without the mode, an app runs only while it receives requests — see
-[Startup and idle](./lifecycle.md). That's fine for a website, but not for a
+[Sleeps when idle](./lifecycle.md). That's fine for a website, but not for a
 process that has to work on its own.
 
 ## When you need it
@@ -41,7 +41,7 @@ An app that needs the mode, with every step, is
 | Plus | 0.5 CPU · 1 GB | 1 290 ₽ | 1 490 ₽ |
 | Max | 1 CPU · 2 GB | coming soon | coming soon |
 
-Max will arrive after the pilot; it can't be ordered yet.
+Max will arrive after the pilot; it can't be ordered yet. All configurations of both modes side by side are on [Modes and resources](./modes.md).
 
 The mode is available on any plan, a Pro subscription is not required. The
 "with Pro" price applies to an organization on the Pro plan, including its
@@ -131,8 +131,7 @@ the price. See [MCP tools](../agents/mcp-tools.md).
 ## Limitations
 
 - **The app needs an HTTP port.** At start the platform checks that the app
-  answers on the port from the `$PORT` variable. Give a bot or a worker
-  without a web interface a small handler, for example `GET /health`. A mode
+  answers on the port from the `$PORT` variable. The check is a `GET /` that expects an answer without 5xx: give a bot or a worker without a web interface a handler for the root address with a short `ok`. A mode
   for processes without a port is planned.
 - **The disk is still temporary.** A restart after a crash and a new deploy
   start from a clean disk. Keep data in a database — see

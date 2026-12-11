@@ -1,22 +1,46 @@
 ---
 sidebar_position: 1
-title: When you need an app with a server
-description: Next.js with server rendering, Node.js servers (Express, NestJS, Fastify) and Python servers (Django, FastAPI, Flask), Streamlit and Gradio — the app types, how to set the type and what the app needs.
+title: Apps with a server
+description: "Apps with a process on the server — Next.js with server rendering, Node.js, Python, Streamlit, Gradio and your own Dockerfile in any language. Two run modes: sleeps when idle or always on. Which to pick, the app types and what the app needs."
 ---
 
-# When you need an app with a server
+# Apps with a server
 
-**Most frontend projects are static sites: the build leaves a folder of HTML, JavaScript and CSS, and Layero serves it as is.** This is the fastest and cheapest mode.
+**Layero runs not only static sites but also apps with a process on the server: APIs, backends, server rendering, bots, workers and schedulers — in Node.js, Python or any language with your own Dockerfile.** An app runs in one of two modes: it sleeps when nobody calls it, or it runs without pauses.
 
-But some applications cannot be turned into an SPA — they need a **process on
-the server**:
+## Two run modes
 
-- **Next.js with server rendering** — without `output: 'export'`;
+| | Sleeps when idle | Always On |
+|---|---|---|
+| How it works | starts on a request; without requests it freezes, then sleeps | runs around the clock and doesn't sleep |
+| What for | sites, APIs, admin panels, demos — anything that answers requests | long-polling bots, queue workers, schedulers, monitoring, APIs with no wait on the first answer |
+| Background jobs | stop while there are no requests | always run |
+| First request after silence | waits for the app to wake up | answered right away |
+| Resources | Free — 0.25 CPU · 256 MB, Pro — 0.5 CPU · 1 GB | Basic — 0.25 CPU · 512 MB, Plus — 0.5 CPU · 1 GB |
+| Price | included in the plan: running time counts toward the Apps limit | Basic 590 ₽, Plus 1 290 ₽ a month with Pro, by the hour from the balance |
+| Details | [Sleeps when idle](./lifecycle.md) | [Always On](./always-on.md) |
+
+**A new project starts in the "sleeps when idle" mode on the Free
+configuration.** The mode and the resources can be changed at any time — in
+the dashboard, in the CLI or by an AI agent: all configurations and how to
+switch them are on [Modes and resources](./modes.md).
+
+A WebSocket chat or game works in both modes: while at least one connection
+is open, the app doesn't sleep. Next.js with server rendering is a special
+case: its pages are rendered on shared platform servers that don't sleep, and
+it needs no mode.
+
+## When you need an app with a server
+
+Most frontend projects are static sites: the build leaves a folder of HTML,
+JavaScript and CSS, and Layero serves it as is. That's the fastest and
+cheapest option. A process on the server is needed when the project has:
+
+- **Next.js with server rendering** — without `output: 'export'`;
 - **a Node server** — Express, NestJS, Fastify or any other that listens on a port;
 - **a Python application** — Django, FastAPI, Flask, any WSGI/ASGI app;
-- **Streamlit / Gradio** — Python applications with a web interface.
-
-Layero runs such projects as apps with a server.
+- **Streamlit or Gradio** — Python apps with a web interface;
+- **your own Dockerfile** — Go, Java, Rust, PHP or any other language.
 
 ## App types
 
@@ -61,7 +85,9 @@ server for a static site, there are three ways:
   `127.0.0.1` is unreachable from outside the container, and the launch fails.
   If the app listens on its own port, put it into `port`.
 - **An answer to `GET /`.** The launch probe expects a response without a 5xx.
-  A long-polling bot with no HTTP server cannot pass it.
+  Give a bot or a worker without a web interface a small handler for the
+  root address — `GET /` answering `ok` — and turn on
+  [Always On](./always-on.md) so it runs without pauses.
 
 After the `ready` event the first request may get a 404 placeholder for up to
 a minute while the app starts. A 404 that outlives a minute is a real
@@ -118,15 +144,11 @@ still runs: set `node_web` or `python_web`
 [by hand](#setting-the-type-by-hand).
 The list drives auto-detection; it is not a restriction.
 
-## Running and idling
+## What's next
 
-An app runs while it's being called: without requests it freezes, then goes
-to sleep and wakes up on the first request. What this means for your code,
-what resources the plan gives and which time is paid for — on
-[Running and idling](./lifecycle.md).
-
-## Files and state
-
-Everything an app writes to disk is gone after a restart. Read
-[Files and state](./stateless.md) **before** moving an app that writes to
-SQLite, keeps sessions in files or caches on disk.
+- [Modes and resources](./modes.md) — all configurations, prices and how to switch them.
+- [Sleeps when idle](./lifecycle.md) — how the app sleeps and wakes up and what that means for your code.
+- [Always On](./always-on.md) — the mode without sleep for bots, workers and schedulers.
+- [Building from your own Dockerfile](./dockerfile.md) — any language and your own image.
+- [Files and state](./stateless.md) — read it **before** moving an app that writes to disk.
+- [Example: uptime monitor](./example-uptime.mdx) — a Go app that works without visitors.
