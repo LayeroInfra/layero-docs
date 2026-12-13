@@ -110,7 +110,7 @@ platform serves.
   project does get the label.
 
 **How to remove it.** On the Pro plan: dashboard → project → «Настройки»
-(Settings) → «Layero Label» → «Выкл» (Off). You can pick the strip colour
+(Settings) → «Layero Label» → «Отключить лейбл» (Turn off the label). You can pick the strip colour
 there too. The change applies from the next build. An agent turns the label
 off with the MCP tool `project_settings` and `badge: false`. If the
 organization goes back to Free, the label comes back — see [Plans](../billing/plans.md).
