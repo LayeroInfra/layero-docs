@@ -646,6 +646,20 @@ CLI упаковал директорию в tar.gz.
 | `provider` | string |
 | `account` | string \| null |
 
+### `repo_connected`
+
+Итог `layero projects connect-repo`: репозиторий подключён к существующему
+проекту. Сборка не запускалась, основной адрес не менялся.
+
+| поле | тип |
+|---|---|
+| `project_id` | string |
+| `slug` | string |
+| `organization` | string |
+| `provider` | `github` |
+| `repo` | string — `owner/repo` |
+| `branch` | string — ветка проекта по умолчанию: пуш в неё собирается |
+
 ### `source_repos`
 
 Итог `layero sources repos <connection_id>`.

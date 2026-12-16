@@ -42,6 +42,7 @@ How to sign in and where it's stored — [Installing and signing in](./install.m
 | Command | What it does |
 |---|---|
 | `projects list` | your projects |
+| `projects connect-repo <project> --repo github:<owner>/<repository> [--branch <branch>]` | connect a GitHub repository to an already published project: the site does not change, pushes are built as previews — see [«Connecting a repository»](../deploys/git-providers.md#existing-project) |
 | `projects create --repo <provider>:<owner>/<repository>` | create a project from a connected repository: a push to a branch gives a preview, a push to the main branch the main address |
 | `projects delete <id or slug>` | delete a project — **irreversible** |
 | `envs list` | the project's environments and their addresses |

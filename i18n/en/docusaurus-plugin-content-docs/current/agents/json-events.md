@@ -654,6 +654,20 @@ The result of `layero sources connect <provider>` and a step of
 | `provider` | string |
 | `account` | string \| null |
 
+### `repo_connected`
+
+The result of `layero projects connect-repo`: the repository is connected to
+an existing project. No build was started and the main address did not change.
+
+| field | type |
+|---|---|
+| `project_id` | string |
+| `slug` | string |
+| `organization` | string |
+| `provider` | `github` |
+| `repo` | string — `owner/repo` |
+| `branch` | string — the project's default branch: pushes to it are built |
+
 ### `source_repos`
 
 The result of `layero sources repos <connection_id>`.

@@ -25,6 +25,7 @@ when it writes them.
 | `whoami` | Who is connected: username, email, number of projects. |
 | `my_projects` | Projects with addresses and the code source — a repository or a folder upload. The `repo` parameter keeps the projects of one repository. |
 | `list_sources` | Repository providers (GitHub, GitVerse, GitLab, GitFlic, SourceCraft) and which of them the organization has connected. |
+| `connect_repo` ⚠️ | Connect a GitHub repository to a project already published from a folder. It starts no build and does not switch the main address: pushes are built as previews. Before calling it, the agent asks the person about the project, repository and branch. |
 | `import_repo` ⚠️ | Create a project from a repository and start the first build. An app in a subfolder — the `root_directory` parameter, for example `apps/web`. Provider not connected — the reply links to the dashboard: a person connects the provider token. Repository already linked — the reply lists its projects. |
 | `project_create` ⚠️ | An empty project without a repository — an address for a future publish. |
 | `project_settings` ⚠️ | Read or change build settings: app folder, install and build commands, output folder, project type, the "Made with Layero" label, the app configuration (`instance_tier`: `free` — 256 MB, `pro` — 1 GB, included in Pro). Shows where each value comes from. |

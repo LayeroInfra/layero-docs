@@ -30,6 +30,7 @@ While at least one connection is open, such as a WebSocket, the app doesn't free
 - **Background tasks stop together with the app.** While the app is frozen or asleep, timers, schedulers (`node-cron`, APScheduler) and long-polling bots stop until the next request. A bot or worker that needs a constantly running
   process needs the [Always On](./always-on.md) mode.
 - **Up to 60 seconds for a response.** If the app hasn't answered by then, the platform drops the connection. Split long work into parts and keep the progress in the database.
+- **Requests up to 50 MB.** The platform rejects a request with a body over 50 MB with `413 Request Entity Too Large`; the app never gets it. The upload also has to fit into the 60 seconds for a response: a large file over a slow connection may not make it. Let the browser upload large files straight to [Data API storage](../data-api/storage.md).
 - **The disk is temporary.** Everything the app writes to disk is gone after a restart — see [Files and state](./stateless.md).
 
 ## Next.js with server rendering

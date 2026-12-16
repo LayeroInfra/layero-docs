@@ -209,6 +209,10 @@ There is no dashboard setting: the icon is part of the site's files. Put the ima
 
 Extensions are enabled on a ready database in the «Расширения» (Extensions) section — see [Working in the dashboard](./database/panel.md).
 
+### What is the maximum request size for an app?
+
+50 MB of request body. Anything larger gets `413 Request Entity Too Large` from the platform and never reaches the app. More in [«Sleeps when idle»](./runtime/lifecycle.md#what-this-means-for-your-code).
+
 ### Is there Redis?
 
 No. Valkey, which is compatible with Redis, is marked «Скоро» (Coming soon) in

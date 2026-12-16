@@ -26,15 +26,27 @@ paste the token, or, for GitHub, allow the app to be installed. After that
 the service's repositories appear when you create a project: «Новый проект»
 (New project) → «Импорт из репозитория» (Import from a repository).
 
-### To a project that is already published
+### To a project that is already published {#existing-project}
 
 If the project was created from a folder or with `npx layero@latest deploy`,
 you can connect a repository to it without creating a new project: the
-address, domains and variables stay the same.
+address, domains and variables stay the same. Only GitHub can be connected
+this way for now.
 
-1. Connect the provider to the organization as described above.
-2. Open the project → «Настройки» (Settings) → «Git» → «Подключить
-   репозиторий» (Connect a repository) and pick the repository.
+- **In the dashboard:** the project → «Настройки» (Settings) → «Git» →
+  «Подключить репозиторий» (Connect a repository).
+- **From the CLI:**
+
+  ```bash
+  npx layero@latest projects connect-repo my-site --repo github:acme/site
+  ```
+
+  Set the branch with `--branch`; otherwise the repository's default branch
+  is used.
+- **An agent over MCP:** the `connect_repo` tool. The agent first asks you
+  which project, repository and branch to connect.
+
+For GitHub, the organization needs the [Layero app](../team/github-app.md).
 
 Connecting builds nothing and does not change the site. Pushes to any
 branch, including the main one, are built as previews. The main address keeps
@@ -44,8 +56,7 @@ deploy list and click «Сделать основной» (Make main). From then
 that branch updates the site.
 
 If a repository is already connected to the project, disconnect it on the
-same tab first. The CLI and MCP cannot connect a repository to an existing
-project yet: the agent will ask you to do it in the dashboard.
+«Git» tab first.
 
 The token is stored encrypted. It has an expiry: when it runs out, builds on
 push stop, and the connection list shows «токен недействителен» (token
