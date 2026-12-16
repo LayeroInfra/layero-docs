@@ -92,7 +92,7 @@ when it writes them.
 | Tool | What it does |
 |---|---|
 | `search_docs` | Search docs.layero.ru. |
-| `report_docs_issue` | Tell us about a docs error that cost the agent time. No account data goes into the report. |
+| `report_docs_issue` | Tell us about a docs error that cost the agent time — and, with the `kind` parameter, about a platform bug, an error message that didn't help or a missing feature. No account data goes into the report. |
 
 ## What needs a person's consent
 
