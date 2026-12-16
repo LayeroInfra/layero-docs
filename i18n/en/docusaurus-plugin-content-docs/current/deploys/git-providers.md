@@ -26,6 +26,27 @@ paste the token, or, for GitHub, allow the app to be installed. After that
 the service's repositories appear when you create a project: «Новый проект»
 (New project) → «Импорт из репозитория» (Import from a repository).
 
+### To a project that is already published
+
+If the project was created from a folder or with `npx layero@latest deploy`,
+you can connect a repository to it without creating a new project: the
+address, domains and variables stay the same.
+
+1. Connect the provider to the organization as described above.
+2. Open the project → «Настройки» (Settings) → «Git» → «Подключить
+   репозиторий» (Connect a repository) and pick the repository.
+
+Connecting builds nothing and does not change the site. Pushes to any
+branch, including the main one, are built as previews. The main address keeps
+showing the last manual publication until you choose the main environment:
+«Настройки» (Settings) → «Окружения» (Environments). Or open the build in the
+deploy list and click «Сделать основной» (Make main). From then on, a push to
+that branch updates the site.
+
+If a repository is already connected to the project, disconnect it on the
+same tab first. The CLI and MCP cannot connect a repository to an existing
+project yet: the agent will ask you to do it in the dashboard.
+
 The token is stored encrypted. It has an expiry: when it runs out, builds on
 push stop, and the connection list shows «токен недействителен» (token
 invalid) — issue a new one and update the connection. If the person who issued the token revokes it or loses access to the repositories at the provider, the organization's builds

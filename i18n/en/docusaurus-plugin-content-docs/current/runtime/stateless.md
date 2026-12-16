@@ -39,3 +39,13 @@ database.
 | Uploaded files | Data API [file storage](../data-api/storage.md) |
 | Sessions | a token in a cookie or a sessions table in the database |
 | Cache across restarts | a table in the database |
+| Task queue | a table in the database: a worker takes a task with `SELECT … FOR UPDATE SKIP LOCKED` |
+
+## Redis
+
+Layero has no Redis of its own. Valkey, which is compatible with Redis, is
+marked «Скоро» (Coming soon) in the list of database types. Until then, keep
+the cache in the app's memory or in a database table, and the queue in a
+table, as above. If you cannot do without Redis, connect an external one from
+another provider: put the address and password in
+[environment variables](../build/env-vars.md).

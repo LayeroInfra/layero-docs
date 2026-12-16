@@ -209,6 +209,13 @@ There is no dashboard setting: the icon is part of the site's files. Put the ima
 
 Extensions are enabled on a ready database in the «Расширения» (Extensions) section — see [Working in the dashboard](./database/panel.md).
 
+### Is there Redis?
+
+No. Valkey, which is compatible with Redis, is marked «Скоро» (Coming soon) in
+the list of database types. Keep the cache and the queue in the PostgreSQL
+database or connect an external Redis — see
+[«Files and state»](./runtime/stateless.md#redis).
+
 ### What is the maximum file size in storage?
 
 In Data API file storage a single file can be up to 50 MB on any plan. Details — [Files](./data-api/storage.md).
