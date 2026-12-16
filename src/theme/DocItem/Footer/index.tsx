@@ -3,8 +3,9 @@
  * строки «нашли неточность».
  *
  *  * Верх — для людей: «Нашли неточность?», дата обновления и две кнопки —
- *    написать в поддержку и предложить правку (бывшее «Отредактировать эту
- *    страницу», ведёт на GitHub).
+ *    «Сообщить об ошибке» (форма /feedback/ со страницей в адресе) и
+ *    «Написать в поддержку». «Предложить правку» (GitHub) с 16.12 — это та же
+ *    кнопка «Сообщить об ошибке», решение владельца: одно действие, не два.
  *  * Низ — для агентов, под тонкой линией: Markdown-копия страницы и правила
  *    отчёта об ошибке. Видно всем: скрытого текста для агентов здесь нет и не
  *    будет — поисковики считают его манипуляцией.
@@ -15,7 +16,7 @@
  * Markdown-копиях, а большинство агентов читают обычную HTML-страницу.
  *
  * Штатный подвал больше не рисуется: дату и ссылку на правку берём из тех же
- * метаданных (`editUrl`, `lastUpdatedAt`), теги — штатным TagsListInline.
+ * метаданных (`lastUpdatedAt`), теги — штатным TagsListInline.
  */
 import React, {type ReactNode} from 'react';
 import Head from '@docusaurus/Head';
@@ -49,7 +50,6 @@ function Glyph({d}: {d: ReactNode}): ReactNode {
 
 const CHAT = <path d="M4 5h16v11H9l-5 4z" />;
 const FLAG = <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>;
-const PENCIL = <><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="m13.5 6.5 4 4" /></>;
 const AGENT = (
   <>
     <path d="M12 3.5 13.8 9 19.5 10.5 13.8 12 12 17.5 10.2 12 4.5 10.5 10.2 9z" />
@@ -66,7 +66,7 @@ export default function FooterWrapper(): ReactNode {
   // Форма «Сообщить об ошибке» (core T-20261215-2, п. 4б): страница — в адресе.
   const form = `${useBaseUrl('/feedback/')}?page=${encodeURIComponent(`${siteConfig.url}${metadata.permalink}`)}`;
   const onRulesPage = metadata.permalink.replace(/\/+$/, '').endsWith(FEEDBACK_SUFFIX);
-  const {editUrl, lastUpdatedAt, tags} = metadata;
+  const {lastUpdatedAt, tags} = metadata;
   // Часовой пояс фиксирован: дата одна и та же при сборке и в браузере.
   const updated = lastUpdatedAt
     ? new Intl.DateTimeFormat(i18n.currentLocale, {
@@ -107,12 +107,6 @@ export default function FooterWrapper(): ReactNode {
               <Glyph d={CHAT} />
               <Translate id="docItem.report.support">Написать в поддержку</Translate>
             </Link>
-            {editUrl && (
-              <Link className={styles.button} href={editUrl}>
-                <Glyph d={PENCIL} />
-                <Translate id="docItem.report.edit">Предложить правку</Translate>
-              </Link>
-            )}
           </div>
         </div>
         <div className={styles.agents}>

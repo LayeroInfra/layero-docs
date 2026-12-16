@@ -495,10 +495,6 @@
     "message": "Updated {date}",
     "description": "Line under every docs page: how to report a mistake"
   },
-  "docItem.report.edit": {
-    "message": "Suggest an edit",
-    "description": "Line under every docs page: how to report a mistake"
-  },
   "docItem.report.form": {
     "message": "Report a problem",
     "description": "Line under every docs page: how to report a mistake"
