@@ -26,7 +26,7 @@ paste the token, or, for GitHub, allow the app to be installed. After that
 the service's repositories appear when you create a project: «Новый проект»
 (New project) → «Импорт из репозитория» (Import from a repository).
 
-### To a project that is already published {#existing-project}
+### To a project that is already published
 
 If the project was created from a folder or with `npx layero@latest deploy`,
 you can connect a repository to it without creating a new project: the
