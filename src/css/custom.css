@@ -90,6 +90,27 @@
 
 /* ——— Токены дизайн-системы ——— */
 :root {
+  /* Токены design-system для её примитивов (src/components/ui, форма
+     /feedback/). Те же имена и значения, что в design-system/src/index.css. */
+  --background: #fcfcfa;
+  --foreground: #141413;
+  --card: #ffffff;
+  --card-foreground: #141413;
+  --popover: #ffffff;
+  --popover-foreground: #141413;
+  --secondary: #f3f1ea;
+  --secondary-foreground: #141413;
+  --destructive: rgb(255 56 60);
+  --destructive-foreground: #fafafa;
+  --muted: #f3f1ea;
+  --muted-foreground: #73726c;
+  --accent: #f3f1ea;
+  --accent-foreground: #141413;
+  --input: #dedcd1;
+  --radius: 0.625rem;
+  --neutral-500: 115 114 108;
+  --neutral-900: 20 20 19;
+
   --bg: #fcfcfa;
   --bg-card: #ffffff;
   --bg-soft: #f3f1ea;
@@ -122,6 +143,24 @@
 }
 
 [data-theme='dark'] {
+  --background: #131316;
+  --foreground: #f5f5f7;
+  --card: #1e1e22;
+  --card-foreground: #f5f5f7;
+  --popover: #25252b;
+  --popover-foreground: #f5f5f7;
+  --secondary: #2e2e35;
+  --secondary-foreground: #f5f5f7;
+  --destructive: rgb(255 66 69);
+  --destructive-foreground: #fafafa;
+  --muted: #2e2e35;
+  --muted-foreground: #9b9ba6;
+  --accent: #2e2e35;
+  --accent-foreground: #f5f5f7;
+  --input: #3c3c44;
+  --neutral-500: 155 155 166;
+  --neutral-900: 255 255 255;
+
   --bg: #131316;
   --bg-card: #1e1e22;
   --bg-soft: #2e2e35;

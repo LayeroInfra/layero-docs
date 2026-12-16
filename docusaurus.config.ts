@@ -1,6 +1,9 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {execSync} from 'node:child_process';
+import path from 'node:path';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
@@ -89,7 +92,7 @@ const config: Config = {
           onUntruncatedBlogPosts: 'warn',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/tailwind.css'],
         },
         // Без этого Docusaurus отдаёт sitemap вообще без <lastmod>, и краулеру
         // нечем отличить изменившуюся страницу от нетронутой — он либо ходит
@@ -115,6 +118,21 @@ const config: Config = {
   // терять именно тех читателей, что пришли по ссылке. Плагин создаёт
   // HTML-заглушки с meta refresh для обеих локалей.
   plugins: [
+    // Примитивы design-system (src/components/ui, `npm run sync:ds`):
+    // Tailwind — только для них (tailwind.config.js), импорты `@/lib/utils`
+    // как в design-system. Форма /feedback/ (core T-20261215-2, п. 4б).
+    function designSystem(context: {siteDir: string}) {
+      return {
+        name: 'layero-design-system',
+        configurePostCss(options: {plugins: unknown[]}) {
+          options.plugins.push(tailwindcss, autoprefixer);
+          return options;
+        },
+        configureWebpack() {
+          return {resolve: {alias: {'@': path.join(context.siteDir, 'src')}}};
+        },
+      };
+    },
     [
       '@docusaurus/plugin-client-redirects',
       {

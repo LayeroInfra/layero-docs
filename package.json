@@ -12,7 +12,8 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "sync:ds": "node scripts/sync-design-system.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",
@@ -20,10 +21,16 @@
     "@docusaurus/plugin-client-redirects": "^3.10.1",
     "@docusaurus/preset-classic": "3.10.1",
     "@mdx-js/react": "^3.0.0",
-    "clsx": "^2.0.0",
+    "@radix-ui/react-label": "^2.1.9",
+    "@radix-ui/react-select": "^2.3.0",
+    "@radix-ui/react-slot": "^1.2.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.18.0",
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.1",
@@ -31,6 +38,9 @@
     "@docusaurus/types": "3.10.1",
     "@easyops-cn/docusaurus-search-local": "^0.55.2",
     "@types/react": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "tailwindcss": "^3.4.13",
+    "tailwindcss-animate": "^1.0.7",
     "typescript": "~6.0.2"
   },
   "browserslist": {

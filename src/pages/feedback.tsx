@@ -14,11 +14,19 @@
  * Поля из адреса: kind, page, quote, problem, evidence, workaround, effect.
  * Отправка — POST api.layero.ru/public/docs-feedback (source: web), та же
  * очередь и тот же Inbox, что у агентов. Никаких данных сверх формы.
+ *
+ * Поля и кнопка — примитивы design-system (src/components/ui, `npm run
+ * sync:ds`), не свои: владелец 16.12 — «селектор должен быть в design-system».
  */
 import React, {type ReactNode, useEffect, useState} from 'react';
 import Layout from '@theme/Layout';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {Button} from '@/components/ui/button';
+import {Input} from '@/components/ui/input';
+import {Label} from '@/components/ui/label';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
+import {Textarea} from '@/components/ui/textarea';
 import styles from './feedback.module.css';
 
 const API = 'https://api.layero.ru/public/docs-feedback';
@@ -66,7 +74,7 @@ export default function Feedback(): ReactNode {
 
   const total = f.page.length + f.quote.length + f.problem.length + f.evidence.length
     + f.workaround.length + f.effect.length;
-  const set = (key: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+  const set = (key: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setF({...f, [key]: e.target.value});
 
   async function submit(e: React.FormEvent) {
@@ -114,38 +122,47 @@ export default function Feedback(): ReactNode {
             <p className={styles.lead}>
               <Translate id="feedback.lead">Одно сообщение — одна проблема. Не пишите сюда пароли, токены и код проекта.</Translate>
             </p>
-            <label className={styles.field}>
-              <span><Translate id="feedback.field.kind">Что случилось</Translate></span>
-              <select value={f.kind} onChange={set('kind')}>
-                {KINDS.map((k) => <option key={k} value={k}>{kindLabel(k)}</option>)}
-              </select>
-            </label>
-            <label className={styles.field}>
-              <span><Translate id="feedback.field.page">Страница документации</Translate></span>
-              <input type="url" value={f.page} onChange={set('page')} maxLength={500}
+            <div className={styles.field}>
+              <Label htmlFor="fb-kind"><Translate id="feedback.field.kind">Что случилось</Translate></Label>
+              <Select value={f.kind} onValueChange={(v) => setF({...f, kind: v as Kind})}>
+                <SelectTrigger id="fb-kind"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {KINDS.map((k) => <SelectItem key={k} value={k}>{kindLabel(k)}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className={styles.field}>
+              <Label htmlFor="fb-page"><Translate id="feedback.field.page">Страница документации</Translate></Label>
+              <Input id="fb-page" type="url" value={f.page} onChange={set('page')} maxLength={500}
                 placeholder="https://docs.layero.ru/…" />
-            </label>
-            <label className={styles.field}>
-              <span><Translate id="feedback.field.problem">Что не так</Translate></span>
-              <textarea required rows={5} value={f.problem} onChange={set('problem')} maxLength={600}
+            </div>
+            <div className={styles.field}>
+              <Label htmlFor="fb-problem"><Translate id="feedback.field.problem">Что не так</Translate></Label>
+              <Textarea id="fb-problem" required rows={5} value={f.problem} onChange={set('problem')} maxLength={600}
                 placeholder={translate({id: 'feedback.placeholder.problem', message: 'Что написано или что произошло — и как должно быть'})} />
-            </label>
-            <label className={styles.field}>
-              <span><Translate id="feedback.field.quote">Цитата со страницы</Translate> <em><Translate id="feedback.optional">необязательно</Translate></em></span>
-              <input value={f.quote} onChange={set('quote')} maxLength={300} />
-            </label>
-            <label className={styles.field}>
-              <span><Translate id="feedback.field.evidence">Команда и что она вернула</Translate> <em><Translate id="feedback.optional">необязательно</Translate></em></span>
-              <textarea rows={3} value={f.evidence} onChange={set('evidence')} maxLength={600} />
-            </label>
+            </div>
+            <div className={styles.field}>
+              <Label htmlFor="fb-quote">
+                <Translate id="feedback.field.quote">Цитата со страницы</Translate>{' '}
+                <span className={styles.optional}><Translate id="feedback.optional">необязательно</Translate></span>
+              </Label>
+              <Input id="fb-quote" value={f.quote} onChange={set('quote')} maxLength={300} />
+            </div>
+            <div className={styles.field}>
+              <Label htmlFor="fb-evidence">
+                <Translate id="feedback.field.evidence">Команда и что она вернула</Translate>{' '}
+                <span className={styles.optional}><Translate id="feedback.optional">необязательно</Translate></span>
+              </Label>
+              <Textarea id="fb-evidence" rows={3} value={f.evidence} onChange={set('evidence')} maxLength={600} />
+            </div>
             <div className={styles.footer}>
               <span className={total > MAX_TOTAL ? styles.over : styles.count}>{total} / {MAX_TOTAL}</span>
-              <button type="submit" className={styles.submit}
+              <Button type="submit"
                 disabled={state.status === 'sending' || !f.problem.trim() || total > MAX_TOTAL}>
                 {state.status === 'sending'
                   ? <Translate id="feedback.sending">Отправляем…</Translate>
                   : <Translate id="feedback.submit">Отправить</Translate>}
-              </button>
+              </Button>
             </div>
             {state.status === 'error' && <p className={styles.error} role="alert">{state.message}</p>}
           </form>

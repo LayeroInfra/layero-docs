@@ -1,4 +1,5 @@
-/* Форма «Сообщить об ошибке». Только токены из custom.css. */
+/* Форма «Сообщить об ошибке»: только раскладка. Поля и кнопка — примитивы
+   design-system (src/components/ui), их вид задаёт она. */
 
 .wrap {
   max-width: 40rem;
@@ -20,30 +21,12 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ink);
+  gap: 0.4rem;
 }
-.field em {
-  font-style: normal;
+
+.optional {
   font-weight: 400;
-  color: var(--dusty);
-}
-.field input,
-.field textarea,
-.field select {
-  font: inherit;
-  font-weight: 400;
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: var(--bg);
-  color: var(--ink);
-}
-.field textarea {
-  resize: vertical;
+  color: var(--muted-foreground);
 }
 
 .footer {
@@ -54,27 +37,11 @@
 }
 .count {
   font-size: 0.8rem;
-  color: var(--dusty);
+  color: var(--muted-foreground);
 }
 .over {
   font-size: 0.8rem;
   color: var(--c-red);
-}
-
-.submit {
-  height: 2.4rem;
-  padding: 0 1.1rem;
-  border: 0;
-  border-radius: var(--r-md);
-  background: var(--primary);
-  color: var(--primary-foreground);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.submit:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 
 .error {

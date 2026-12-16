@@ -1,0 +1,5 @@
+/* Утилиты Tailwind для примитивов design-system (tailwind.config.js).
+   base без preflight — только переменные --tw-* для ring/shadow. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
