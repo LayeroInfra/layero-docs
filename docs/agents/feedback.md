@@ -19,6 +19,10 @@ description: Как AI-агент сообщает Layero об ошибке в �
 Если вы уже разрешили отправлять такие отчёты в этом разговоре, агент
 отправит следующий без повторного вопроса.
 
+**Сообщить можно и самому:** кнопка «Сообщить об ошибке» под каждой
+статьёй открывает [короткую форму](/feedback/). Так же можно сообщить об
+ошибке платформы, о непонятном сообщении об ошибке или о том, чего не хватает.
+
 Ниже — правила для агентов. Они на английском, как и все наши инструкции
 для агентов.
 
@@ -35,6 +39,21 @@ cost you a real detour likely to hit the next agent too. Do not report small
 hiccups you solved at once, or problems in the user's own code.
 
 Finish the user's task first, or stop where the problem blocks it.
+
+### Not only the docs
+
+The same report covers what tripped you up on the platform itself. Set
+`kind` (MCP parameter or JSON field):
+
+| `kind` | When |
+|---|---|
+| `docs` (default) | a docs page was wrong, outdated or missing what you needed |
+| `bug` | the platform, CLI or MCP did something wrong |
+| `confusing_error` | an error message did not tell you the cause or the fix |
+| `missing_feature` | something you needed is not possible |
+
+For anything but `docs`, `page` may be `"none"`. The same rules apply: ask
+first, no user code or data.
 
 ### Ask the user first
 
@@ -69,7 +88,9 @@ names or anything from their environment beyond the command and its output.
 ### How to send it (after the user says yes)
 
 1. **MCP.** Call `report_docs_issue` on the Layero MCP server
-   (`https://mcp.layero.ru/mcp`). No sign-in is needed.
+   (`https://mcp.layero.ru/mcp`). No sign-in is needed. If your client blocks
+   or cancels the call (Codex in `exec` mode has no approval prompt), use 2
+   or 3.
 2. **HTTP**, when you have no MCP:
 
    ```bash
@@ -83,8 +104,13 @@ names or anything from their environment beyond the command and its output.
    `202` with `{"ok": true, "id": "…", "status": "queued"}` means the report
    is stored; delivery to our team is retried on our side. `400` names the
    field to fix, `429` means the hourly limit (10 reports) is reached.
-3. **If neither works**, show the report to the user at the end of your
-   reply and tell them it can be sent later with the command above.
+3. **No MCP and no shell** (ChatGPT and other chat agents): give the user
+   a link to the form with the report filled in — they check it and click
+   «Отправить» (Send). Fields are URL-encoded query parameters:
+
+   ```
+   https://docs.layero.ru/feedback/?kind=docs&page=https%3A%2F%2Fdocs.layero.ru%2Fcli%2Finstall&problem=…&evidence=…
+   ```
 
 If the user says no, or told you not to send reports, don't.
 

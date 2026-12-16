@@ -498,5 +498,89 @@
   "docItem.report.edit": {
     "message": "Suggest an edit",
     "description": "Line under every docs page: how to report a mistake"
+  },
+  "docItem.report.form": {
+    "message": "Report a problem",
+    "description": "Line under every docs page: how to report a mistake"
+  },
+  "feedback.title": {
+    "message": "Report a problem",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.description": {
+    "message": "Let Layero know about a mistake in the docs or on the platform.",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.kind.docs": {
+    "message": "A mistake or gap in the docs",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.kind.bug": {
+    "message": "A platform, CLI or MCP bug",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.kind.confusing_error": {
+    "message": "An error message that didn't help",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.kind.missing_feature": {
+    "message": "Something is not possible",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.error.limit": {
+    "message": "Many messages were already sent from this address in the last hour. Please try later.",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.error.network": {
+    "message": "Could not send. Check the connection and try again.",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.sent.title": {
+    "message": "Thank you, we have it",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.sent.text": {
+    "message": "We will check it by running it and fix the docs or the platform. This form gets no reply — if you need one, contact support.",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.lead": {
+    "message": "One message — one problem. Don't put passwords, tokens or project code here.",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.field.kind": {
+    "message": "What happened",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.field.page": {
+    "message": "Docs page",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.field.problem": {
+    "message": "What is wrong",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.placeholder.problem": {
+    "message": "What the page says or what happened — and what should be",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.field.quote": {
+    "message": "Quote from the page",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.optional": {
+    "message": "optional",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.field.evidence": {
+    "message": "The command and what it returned",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.sending": {
+    "message": "Sending…",
+    "description": "Feedback form: report a docs or platform problem"
+  },
+  "feedback.submit": {
+    "message": "Send",
+    "description": "Feedback form: report a docs or platform problem"
   }
 }

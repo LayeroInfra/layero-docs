@@ -48,6 +48,7 @@ function Glyph({d}: {d: ReactNode}): ReactNode {
 }
 
 const CHAT = <path d="M4 5h16v11H9l-5 4z" />;
+const FLAG = <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>;
 const PENCIL = <><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="m13.5 6.5 4 4" /></>;
 const AGENT = (
   <>
@@ -62,6 +63,8 @@ export default function FooterWrapper(): ReactNode {
   const mdPath = markdownPath(metadata.permalink);
   const rules = useBaseUrl('/agents/feedback.md');
   const support = useBaseUrl('/support');
+  // Форма «Сообщить об ошибке» (core T-20261215-2, п. 4б): страница — в адресе.
+  const form = `${useBaseUrl('/feedback/')}?page=${encodeURIComponent(`${siteConfig.url}${metadata.permalink}`)}`;
   const onRulesPage = metadata.permalink.replace(/\/+$/, '').endsWith(FEEDBACK_SUFFIX);
   const {editUrl, lastUpdatedAt, tags} = metadata;
   // Часовой пояс фиксирован: дата одна и та же при сборке и в браузере.
@@ -96,6 +99,10 @@ export default function FooterWrapper(): ReactNode {
             )}
           </div>
           <div className={styles.actions}>
+            <Link className={styles.button} to={form}>
+              <Glyph d={FLAG} />
+              <Translate id="docItem.report.form">Сообщить об ошибке</Translate>
+            </Link>
             <Link className={styles.button} to={support}>
               <Glyph d={CHAT} />
               <Translate id="docItem.report.support">Написать в поддержку</Translate>

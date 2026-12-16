@@ -1,0 +1,95 @@
+/* Форма «Сообщить об ошибке». Только токены из custom.css. */
+
+.wrap {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+}
+
+.lead {
+  color: var(--dusty);
+  margin-bottom: 1.25rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.field em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--dusty);
+}
+.field input,
+.field textarea,
+.field select {
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink);
+}
+.field textarea {
+  resize: vertical;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.count {
+  font-size: 0.8rem;
+  color: var(--dusty);
+}
+.over {
+  font-size: 0.8rem;
+  color: var(--c-red);
+}
+
+.submit {
+  height: 2.4rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.submit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.error {
+  color: var(--c-red);
+  margin: 0;
+}
+
+.done {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-card);
+  padding: 1.1rem 1.2rem;
+}
+.doneTitle {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
