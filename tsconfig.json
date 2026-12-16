@@ -7,7 +7,7 @@
     "baseUrl": ".",
     "ignoreDeprecations": "6.0",
     "strict": true,
-    "paths": {"@/*": ["src/*"]}
+    "paths": {"@site/*": ["./*"], "@/*": ["src/*"]}
   },
   "exclude": [".docusaurus", "build"]
 }
