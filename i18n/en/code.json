@@ -578,5 +578,13 @@
   "feedback.submit": {
     "message": "Send",
     "description": "Feedback form: report a docs or platform problem"
+  },
+  "docItem.report.chat": {
+    "message": "Chat agent without tools: give the person the {link} — this page is already filled in.",
+    "description": "Line under every docs page: how to report a mistake"
+  },
+  "docItem.report.chatLink": {
+    "message": "link to the form",
+    "description": "Line under every docs page: how to report a mistake"
   }
 }

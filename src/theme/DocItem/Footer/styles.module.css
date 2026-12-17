@@ -137,3 +137,10 @@
     justify-content: center;
   }
 }
+
+/* Подсказка чат-агентам — отдельной строкой внутри блока «Для AI-агентов». */
+.chatHint {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  color: var(--dusty);
+}

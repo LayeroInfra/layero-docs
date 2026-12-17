@@ -126,6 +126,15 @@ export default function FooterWrapper(): ReactNode {
               </a>
             </>
           )}
+          {/* Чат-агент (ChatGPT, Claude в браузере) не может вызвать MCP или
+              отправить POST: его путь — дать человеку ссылку на форму, где
+              страница уже подставлена (T-20261216-7). Видимый текст, не скрытый. */}
+          <span className={styles.chatHint}>
+            <Translate id="docItem.report.chat"
+              values={{link: <Link to={form} rel="nofollow"><Translate id="docItem.report.chatLink">ссылку на форму</Translate></Link>}}>
+              {'Чат-агенту без инструментов: дайте человеку {link} — эта страница в ней уже указана.'}
+            </Translate>
+          </span>
         </div>
       </footer>
     </>
