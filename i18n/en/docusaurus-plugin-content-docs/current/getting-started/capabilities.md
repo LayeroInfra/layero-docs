@@ -36,13 +36,13 @@ description: What Layero supports, what it doesn't and what works with caveats â
 
 ### Migrations on every deploy
 
-Put commands that must run before the server starts into the start command: the
-`start` script in `package.json` or `startCommand` in [`layero.json`](../build/layero-json.md).
-In `startCommand`, wrap the chain in `sh -c`, otherwise only the first command
-runs and the server doesn't start:
+Put commands that must run before the server starts at the beginning of the
+start command â€” the `start` script in `package.json` or `startCommand` in
+[`layero.json`](../build/layero-json.md). A chain with `&&` works as written:
+Layero runs every step and starts the server last.
 
 ```json
-{ "startCommand": "sh -c 'npx prisma migrate deploy && node dist/server.js'" }
+{ "startCommand": "npx prisma migrate deploy && node dist/server.js" }
 ```
 
 The start command runs on every container start, including after sleep, so

@@ -36,18 +36,18 @@ description: Что Layero поддерживает, чего нет и что �
 
 ### Миграции при каждом деплое
 
-Команды перед стартом сервера ставят в команду запуска: в скрипт `start` файла
-`package.json` или в `startCommand` файла [`layero.json`](../build/layero-json.md).
-В `startCommand` оберните цепочку в `sh -c`, иначе выполнится только первая
-команда, и сервер не запустится:
+Команды перед стартом сервера ставят в начало команды запуска — в скрипт
+`start` файла `package.json` или в `startCommand` файла
+[`layero.json`](../build/layero-json.md). Цепочку через `&&` можно писать как
+есть: Layero выполнит все шаги и запустит сервер последним.
 
 ```json
-{ "startCommand": "sh -c 'npx prisma migrate deploy && node dist/server.js'" }
+{ "startCommand": "npx prisma migrate deploy && node dist/server.js" }
 ```
 
 Команда запуска выполняется при каждом старте контейнера, в том числе после
 сна, поэтому миграции должны быть повторяемыми. `prisma migrate deploy`,
-`alembic upgrade head` и `manage.py migrate` такими и являются.
+`alembic upgrade head` и `manage.py migrate` такими и являются.
 
 ## Сеть
 
