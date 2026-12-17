@@ -263,6 +263,35 @@ def write_sitemap(lang: str, build: Path, pages: list[tuple[str, str, str, str]]
     return target
 
 
+def write_full(lang: str, build: Path, pages: list[tuple[str, str, str, str]]) -> Path:
+    """`llms-full.txt` — вся документация локали одним файлом, в порядке карты.
+
+    Общепринятое имя (llmstxt.org): агент берёт его первым, когда хочет
+    прочитать документацию целиком. 17.12.2026 журнал docs.jsonl: 7 запросов
+    `/llms-full.txt` от curl за полдня — все 404 (T-20261216-7). Склеиваются
+    уже записанные Markdown-копии; врезка для агентов — один раз в начале,
+    а не перед каждой страницей.
+    """
+    prefix = SOURCES[lang][1]
+    out_root = build / prefix if prefix else build
+    note = agent_note(prefix)
+    pos = positions()
+    order = sorted(pages, key=lambda p: (pos.get(p[0], 0 if p[0] == "" else 999), p[0], p[1]))
+    head = ("# Документация Layero целиком\n\nВсе страницы docs.layero.ru одним файлом. "
+            "Адрес каждой страницы — в комментарии под её заголовком.\n\n"
+            if lang == "ru" else
+            "# Layero documentation, full text\n\nEvery docs.layero.ru page in one file. "
+            "Each page's address is in the comment under its heading.\n\n")
+    parts = [head + note]
+    for _section, route, _title, _desc in order:
+        md = (out_root / (route + ".md")) if route else (out_root / "index.md")
+        if md.is_file():
+            parts.append(md.read_text(encoding="utf-8").replace(note, ""))
+    target = out_root / "llms-full.txt"
+    target.write_text("\n\n---\n\n".join(p.strip() for p in parts) + "\n", encoding="utf-8")
+    return target
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", default="build")
@@ -278,7 +307,9 @@ def main() -> int:
         n, pages = export(lang, build)
         idx = export_category_indexes(lang, build, pages)
         sm = write_sitemap(lang, build, pages)
-        print(f"  {lang}: страниц .md — {n}, оглавлений разделов — {idx}, {sm.relative_to(build)}")
+        full = write_full(lang, build, pages)
+        print(f"  {lang}: страниц .md — {n}, оглавлений разделов — {idx}, {sm.relative_to(build)}, "
+              f"{full.relative_to(build)} ({full.stat().st_size // 1024} КБ)")
         if n == 0:
             print(f"  ✗ {lang}: ни одна страница не экспортирована — маршруты не совпали со сборкой", file=sys.stderr)
             return 1

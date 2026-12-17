@@ -82,7 +82,8 @@ HEAD_RU = """# Документация Layero
 
 Каждая страница отдаётся и как Markdown: добавьте `.md` к адресу
 (например https://docs.layero.ru/cli/deploy.md). Список страниц с описаниями —
-https://docs.layero.ru/sitemap.md
+https://docs.layero.ru/sitemap.md. Вся документация одним файлом —
+https://docs.layero.ru/llms-full.txt
 
 Problems with the docs: Layero fixes its documentation from reports. If a page
 was wrong, outdated, or did not have what was needed, a short report can be sent
@@ -103,7 +104,8 @@ HEAD_EN = """# Layero documentation
 
 Every page is also served as Markdown: append `.md` to the address
 (for example https://docs.layero.ru/en/cli/deploy.md). The list of pages with
-descriptions: https://docs.layero.ru/en/sitemap.md
+descriptions: https://docs.layero.ru/en/sitemap.md. All of the documentation in
+one file: https://docs.layero.ru/en/llms-full.txt
 
 Problems with the docs: Layero fixes its documentation from reports. If a page
 was wrong, outdated, or did not have what was needed, a short report can be sent
