@@ -78,46 +78,6 @@
   color: var(--graphite);
 }
 
-/* ── Для агентов ─────────────────────────────────────── */
-
-.agents {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.5rem;
-  padding: 0.6rem 1.15rem;
-  border-top: 1px solid var(--border-soft);
-  background: var(--bg-soft);
-  font-size: 0.78rem;
-  color: var(--dusty);
-}
-.agentsLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-.agentsLabel svg {
-  width: 13px;
-  height: 13px;
-}
-.agents a {
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.74rem;
-  color: var(--graphite);
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-underline-offset: 3px;
-}
-.agents a:hover {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
-}
-.sep {
-  color: var(--stone);
-}
-
-/* ── Телефон ─────────────────────────────────────────── */
-
 @media (max-width: 600px) {
   .people {
     flex-direction: column;

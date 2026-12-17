@@ -423,18 +423,6 @@
     "message": "Contact support",
     "description": "Line under every docs page: how to report a mistake"
   },
-  "docItem.report.agents": {
-    "message": "For AI agents:",
-    "description": "Line under every docs page: how to report a mistake"
-  },
-  "docItem.report.rules": {
-    "message": "how to report a docs problem",
-    "description": "Line under every docs page: how to report a mistake"
-  },
-  "docItem.report.markdown": {
-    "message": "this page in Markdown",
-    "description": "Line under every docs page: how to report a mistake"
-  },
   "introHero.cta.quickstart": {
     "message": "Publish your first site",
     "description": "Intro page hero"

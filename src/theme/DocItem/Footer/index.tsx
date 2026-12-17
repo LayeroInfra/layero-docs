@@ -6,9 +6,10 @@
  *    «Сообщить об ошибке» (форма /feedback/ со страницей в адресе) и
  *    «Написать в поддержку». «Предложить правку» (GitHub) с 16.12 — это та же
  *    кнопка «Сообщить об ошибке», решение владельца: одно действие, не два.
- *  * Низ — для агентов, под тонкой линией: Markdown-копия страницы и правила
- *    отчёта об ошибке. Видно всем: скрытого текста для агентов здесь нет и не
- *    будет — поисковики считают его манипуляцией.
+ *  * Полосы «Для AI-агентов» с 17.12 нет (владелец: отдельные ссылки не
+ *    нужны). Чат-агенту хватает кнопки «Сообщить об ошибке» — в её адресе уже
+ *    стоит страница; curl и агенты с Accept: text/markdown получают Markdown
+ *    сами; правила отчёта — в llms.txt, MCP, навыке и CLI.
  *  * В <head> — `<link rel="alternate" type="text/markdown">`: агент, читающий
  *    HTML, находит короткую Markdown-версию страницы (с врезкой).
  *
@@ -37,8 +38,6 @@ function markdownPath(permalink: string): string {
   return `${path}.md`;
 }
 
-const FEEDBACK_SUFFIX = '/agents/feedback';
-
 function Glyph({d}: {d: ReactNode}): ReactNode {
   return (
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
@@ -50,22 +49,14 @@ function Glyph({d}: {d: ReactNode}): ReactNode {
 
 const CHAT = <path d="M4 5h16v11H9l-5 4z" />;
 const FLAG = <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>;
-const AGENT = (
-  <>
-    <path d="M12 3.5 13.8 9 19.5 10.5 13.8 12 12 17.5 10.2 12 4.5 10.5 10.2 9z" />
-    <path d="M18.5 16v4M16.5 18h4" />
-  </>
-);
 
 export default function FooterWrapper(): ReactNode {
   const {metadata} = useDoc();
   const {siteConfig, i18n} = useDocusaurusContext();
   const mdPath = markdownPath(metadata.permalink);
-  const rules = useBaseUrl('/agents/feedback.md');
   const support = useBaseUrl('/support');
   // Форма «Сообщить об ошибке» (core T-20261215-2, п. 4б): страница — в адресе.
   const form = `${useBaseUrl('/feedback/')}?page=${encodeURIComponent(`${siteConfig.url}${metadata.permalink}`)}`;
-  const onRulesPage = metadata.permalink.replace(/\/+$/, '').endsWith(FEEDBACK_SUFFIX);
   const {lastUpdatedAt, tags} = metadata;
   // Часовой пояс фиксирован: дата одна и та же при сборке и в браузере.
   const updated = lastUpdatedAt
@@ -108,24 +99,6 @@ export default function FooterWrapper(): ReactNode {
               <Translate id="docItem.report.support">Написать в поддержку</Translate>
             </Link>
           </div>
-        </div>
-        <div className={styles.agents}>
-          <span className={styles.agentsLabel}>
-            <Glyph d={AGENT} />
-            <Translate id="docItem.report.agents">Для AI-агентов:</Translate>
-          </span>
-          {/* Файлы, а не страницы: мимо клиентского роутера. */}
-          <a href={mdPath}>
-            <Translate id="docItem.report.markdown">эта страница в Markdown</Translate>
-          </a>
-          {!onRulesPage && (
-            <>
-              <span className={styles.sep} aria-hidden="true">·</span>
-              <a href={rules}>
-                <Translate id="docItem.report.rules">правила отчёта об ошибке</Translate>
-              </a>
-            </>
-          )}
         </div>
       </footer>
     </>
