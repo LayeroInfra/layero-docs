@@ -19,6 +19,7 @@
  * sync:ds`), не свои: владелец 16.12 — «селектор должен быть в design-system».
  */
 import React, {type ReactNode, useEffect, useState} from 'react';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -106,6 +107,9 @@ export default function Feedback(): ReactNode {
   const title = translate({id: 'feedback.title', message: 'Сообщить об ошибке'});
   return (
     <Layout title={title} description={translate({id: 'feedback.description', message: 'Сообщите Layero об ошибке в документации или на платформе.'})}>
+      {/* Форма — не содержимое: из поиска её не нужно, а краулеры за 14 ч
+          17.12 сделали по ней 63 захода (каждая статья даёт свой ?page=…). */}
+      <Head><meta name="robots" content="noindex, nofollow" /></Head>
       <main className={styles.wrap}>
         <h1>{title}</h1>
         {state.status === 'sent' ? (

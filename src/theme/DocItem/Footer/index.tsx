@@ -99,7 +99,7 @@ export default function FooterWrapper(): ReactNode {
             )}
           </div>
           <div className={styles.actions}>
-            <Link className={styles.button} to={form}>
+            <Link className={styles.button} to={form} rel="nofollow">
               <Glyph d={FLAG} />
               <Translate id="docItem.report.form">Сообщить об ошибке</Translate>
             </Link>
