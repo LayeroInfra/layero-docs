@@ -31,6 +31,10 @@ description: Что Layero поддерживает, чего нет и что �
 | Деплой из GitHub, GitVerse, GitLab, GitFlic, SourceCraft | да — [подключение репозитория](../deploys/git-providers.md) |
 | Деплой из папки без Git | да, `npx layero@latest deploy` |
 | Превью веток | да — [окружения](../deploys/environments.md) |
+| Превью для пулл-реквестов | да, превью ветки пулл-реквеста из этого же репозитория. Из форка — нет. Ссылку в пулл-реквест Layero не пишет — см. [«Пулл-реквесты»](../deploys/environments.md#пулл-реквесты). [нужно? напишите нам](https://docs.layero.ru/feedback/?kind=missing_feature&problem=%D0%9F%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%83%D0%BB%D0%BB-%D1%80%D0%B5%D0%BA%D0%B2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%20%D0%B8%D0%B7%20%D1%84%D0%BE%D1%80%D0%BA%D0%BE%D0%B2%20%D0%B8%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D0%B2%20%D0%BF%D1%83%D0%BB%D0%BB-%D1%80%D0%B5%D0%BA%D0%B2%D0%B5%D1%81%D1%82%D0%B5) |
+| Отдельные переменные для превью | нет: у превью те же переменные, что у основного адреса. [нужно? напишите нам](https://docs.layero.ru/feedback/?kind=missing_feature&problem=%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BE%D0%BA%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E) |
+| Выключить сборки по push | да, для всего проекта — см. [«Как остановить сборки по push»](../deploys/environments.md#как-остановить-сборки-по-push) |
+| Пропуск сборки по путям, веткам, `[skip ci]` | нет. [нужно? напишите нам](https://docs.layero.ru/feedback/?kind=missing_feature&problem=%D0%9F%D1%80%D0%BE%D0%BF%D1%83%D1%81%D0%BA%20%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B8%20%D0%BF%D0%BE%20%D0%BF%D1%83%D1%82%D1%8F%D0%BC%2C%20%D0%B2%D0%B5%D1%82%D0%BA%D0%B0%D0%BC%20%D0%B8%D0%BB%D0%B8%20%5Bskip%20ci%5D) |
 | Откат на прежнюю сборку | да — [откат](../deploys/rollback.md) |
 | Отдельный шаг перед запуском (миграции, release) | отдельного шага нет — команды ставят в начало команды запуска, см. ниже. [нужно? напишите нам](https://docs.layero.ru/feedback/?kind=missing_feature&problem=%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%88%D0%B0%D0%B3%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%BE%D0%BC%3A%20%D0%BC%D0%B8%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8%2C%20release%2C%20preDeploy) |
 
@@ -61,6 +65,7 @@ description: Что Layero поддерживает, чего нет и что �
 | Время ответа | до 60 секунд |
 | Свой домен с HTTPS | да, сертификат Let's Encrypt выпускается сам — [свой домен](../addresses/custom-domains.md) |
 | Загрузить свой сертификат | пока нет — напишите в [поддержку](../support.md) |
+| Проксировать запросы на другой сервер (`_redirects` с кодом `200` на внешний адрес) | нет: код `200` в `_redirects` — только для [SPA](../addresses/not-found-404.md). Переадресация `301` и `302` — да. Проксирует приложение с сервером. [нужно? напишите нам](https://docs.layero.ru/feedback/?kind=missing_feature&problem=%D0%9F%D1%80%D0%BE%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%B2%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%D0%BC%D0%B8%20_redirects) |
 | Выбор региона или страны | нет: приложения и базы работают на серверах в России. [нужно? напишите нам](https://docs.layero.ru/feedback/?kind=missing_feature&problem=%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%2C%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D0%95%D0%B2%D1%80%D0%BE%D0%BF%D0%B0) |
 
 ## Данные

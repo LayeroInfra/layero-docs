@@ -60,6 +60,30 @@ pushes to … automatically) and click «Сохранить» (Save).
 After that a push to the main branch builds as usual, but the main address
 doesn't change until you publish the build yourself.
 
+### Stopping builds on push
+
+To make pushes stop starting builds at all: the project → «Настройки»
+(Settings) → «Сборка и деплой» (Build and deploy) → the «Авто-деплой при push»
+(Auto-deploy on push) block → turn off «Собирать и деплоить каждый push
+автоматически» (Build and deploy every push automatically) and click
+«Сохранить» (Save). Builds then run only by hand: the «Деплой» (Deploy) button or
+`npx layero@latest deploy`.
+
+Skipping builds for specific paths, branches or commits (`[skip ci]`) is not
+possible: the switch applies to the whole project.
+
+### Builds stopped after the same error
+
+If several builds in a row fail with the same error, Layero stops starting
+builds on push — the settings show «Автопубликация остановлена» (Auto-publishing
+stopped). The site keeps working. Fix the error and build by hand with «Деплой из
+ветки» (Deploy from branch): a successful build lifts the stop.
+
+The CLI answers with the code `repeated_failure` and doesn't deploy until you
+confirm: `npx layero@latest deploy --confirm-repeated-failure`. The confirmation
+starts a new deploy. Starting an already closed session again through the API
+returns `409 deploy session is no longer startable` — open a new one.
+
 ### Picking a build by hand
 
 **In the dashboard:** in the deploy list, the «Сделать основной» (Make main) circle next to the build; on a
@@ -93,6 +117,21 @@ the platform always sends `X-Robots-Tag: noindex, nofollow` on previews. The
 main address gets the same header until
 [indexing](../billing/plans.md#search-engine-indexing) is turned on for the
 project.
+
+### Pull requests
+
+A preview is built for a branch, not for a pull request. A pull request from a
+branch of the same repository gets its branch's preview — the address is in the
+dashboard and in `npx layero@latest deploys list --branch <branch>`. Layero
+doesn't post the link to the pull request or set a check status on GitHub.
+
+A pull request from a fork gets no preview: pushes to someone else's repository
+don't reach Layero.
+
+Previews use the same [environment variables](../build/env-vars.md) as the
+main address: there is no separate set. A build of any branch sees the same
+secrets, so give push access to the repository only to people you trust with
+those secrets.
 
 ### How many previews run at once
 

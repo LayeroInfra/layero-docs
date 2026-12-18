@@ -158,6 +158,12 @@ Layero issues a Let's Encrypt certificate itself. Uploading a ready certificate 
 
 ## Project
 
+### How do I publish a specific build?
+
+Open the project's deploy list and click «Сделать основной» (Make main) on the
+build — it starts serving the main address and domains. From the CLI —
+`npx layero@latest rollback --deploy <id>`. More in [Environments and previews](./deploys/environments.md#picking-a-build-by-hand).
+
 ### Where is the link to my site?
 
 The address appears on the project page after the first successful build — like `<project>.layero.app`. If there is no link, open the latest build: most likely it failed, and it says why.

@@ -31,6 +31,10 @@ description: What Layero supports, what it doesn't and what works with caveats �
 | Deploy from GitHub, GitVerse, GitLab, GitFlic, SourceCraft | yes — [connecting a repository](../deploys/git-providers.md) |
 | Deploy from a folder without Git | yes, `npx layero@latest deploy` |
 | Branch previews | yes — [environments](../deploys/environments.md) |
+| Previews for pull requests | yes, the preview of the pull request's branch from the same repository. From a fork — no. Layero doesn't post the link to the pull request — see [Pull requests](../deploys/environments.md#pull-requests). [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=Previews%20for%20pull%20requests%20from%20forks%20and%20the%20preview%20link%20in%20the%20pull%20request) |
+| Separate variables for previews | no: previews use the main address's variables. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=Separate%20environment%20variables%20for%20previews) |
+| Turn off builds on push | yes, for the whole project — see [Stopping builds on push](../deploys/environments.md#stopping-builds-on-push) |
+| Skip a build by path, branch, `[skip ci]` | no. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=Skipping%20a%20build%20by%20path%2C%20branch%20or%20%5Bskip%20ci%5D) |
 | Roll back to an earlier build | yes — [rollback](../deploys/rollback.md) |
 | A separate step before start (migrations, release) | there is no separate step — put commands at the start of the start command, see below. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=A%20separate%20step%20before%20start%3A%20migrations%2C%20release%2C%20preDeploy) |
 
@@ -61,6 +65,7 @@ and `manage.py migrate` are.
 | Response time | up to 60 seconds |
 | Custom domain with HTTPS | yes, the Let's Encrypt certificate is issued automatically — [custom domain](../addresses/custom-domains.md) |
 | Upload your own certificate | not yet — contact [support](../support.md) |
+| Proxy requests to another server (`_redirects` with `200` to an external address) | no: `200` in `_redirects` is only for an [SPA](../addresses/not-found-404.md). `301` and `302` redirects — yes. An app with a server can proxy. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=Proxying%20requests%20to%20an%20external%20address%20with%20_redirects%20rules) |
 | Choosing a region or country | no: apps and databases run on servers in Russia. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=Choosing%20a%20hosting%20region%2C%20e.g.%20Europe) |
 
 ## Data
