@@ -19,6 +19,10 @@ Up to 5 projects, 100 builds a month, a `<project>.layero.app` address with HTTP
 
 There is no free database on Free. On Free you can order a shared Nano database for 790 ₽ a month or a dedicated one from 1,500 ₽ a month. Pro includes one shared 0.5 GB Nano database at no extra cost. Prices are on [Database pricing](./database/pricing.md).
 
+### How much does file storage cost?
+
+Free includes 1 GB, Pro includes 10 GB. Beyond the limit on Pro — 10 ₽ per gigabyte, 100 GB at most in total. Space is counted on average over the month: 5 GB kept for half a month is 2.5 GB. More in [Usage and limits](./billing/usage.md#file-storage).
+
 ### How do I pay for Pro?
 
 Pro is paid from the organization's balance. Open the organization's «Оплата и тариф» (Billing and plan) page, press «Пополнить» (Top up), then «Перейти на Pro» (Upgrade to Pro). Pro starts working right after payment. You can pay by card, СБП, T-Pay, SberPay, ЮMoney and Alfa Pay. Details — [Free and Pro plans](./billing/plans.md#how-to-pay).
@@ -112,6 +116,14 @@ The app's disk is temporary: whatever the app writes to disk is lost on restart 
 
 On Free an app gets 0.25 CPU and 256 MB of memory, on Pro — 0.5 CPU and 1 GB. More is available in the Always on mode. The table of all configurations is on [Modes and resources](./runtime/modes.md).
 
+### Is there a persistent disk (volume)?
+
+No. An app's disk is temporary: everything the app writes is lost after a new build and after a long idle period. A persistent volume can't be attached. Keep data in the [database](./database/index.md) and files in [Data API storage](./data-api/storage.md). More in [Files and state](./runtime/stateless.md).
+
+### What is the app response timeout?
+
+60 seconds. If the app hasn't answered by then, the platform closes the connection. Split long work into parts and keep progress in the database — see [Sleeps when idle](./runtime/lifecycle.md#what-this-means-for-your-code).
+
 ### Is there a terminal in the dashboard?
 
 There is no terminal for running commands inside the app. The start command goes into the `start` script in `package.json` or the `startCommand` key of [`layero.json`](./build/layero-json.md). App logs — `npx layero@latest logs --runtime`.
@@ -191,7 +203,7 @@ Project → «Настройки» (Settings) → «Удалить проект�
 
 ### How do I remove the "Made with Layero" label?
 
-On Pro: project → «Настройки» (Settings) → «Layero Label» → «Отключить лейбл» (Turn off the label), then save. The label disappears after the next build — press «Собрать снова» (Build again). The subscription alone doesn't remove it: the setting is per project. What the label is — [How it all works](./getting-started/concepts.md#the-made-with-layero-label).
+On Pro: project → «Настройки» (Settings) → «Layero Label» → «Отключить лейбл» (Turn off the label), then save. The label disappears after the next build — press «Собрать снова» (Build again). The subscription alone doesn't remove the label (watermark): the setting is per project. What the label is — [How it all works](./getting-started/concepts.md#the-made-with-layero-label).
 
 ### Why isn't my site indexed by search engines?
 

@@ -22,7 +22,7 @@ description: What Layero supports, what it doesn't and what works with caveats �
 | WebSocket | yes |
 | GPU | no. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=GPU%20for%20apps) |
 | A terminal or SSH into the container | no. Logs — `npx layero@latest logs` |
-| A persistent disk | no: the disk is reset on restart. Data goes to the database, files to storage — see [Files and state](../runtime/stateless.md) |
+| A persistent disk (volume) | no: the disk is reset on restart. Data goes to the database, files to storage — see [Files and state](../runtime/stateless.md) |
 
 ## Build and deploy
 
@@ -62,7 +62,7 @@ and `manage.py migrate` are.
 | Connections to private networks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) | no |
 | Inbound connections other than HTTP (your own TCP or UDP port) | no: only HTTP(S) and WebSocket are open to the outside. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=Inbound%20connections%20other%20than%20HTTP%3A%20own%20TCP%20or%20UDP%20port) |
 | Request body size | up to 50 MB; larger gets `413` — see [Sleeps when idle](../runtime/lifecycle.md) |
-| Response time | up to 60 seconds |
+| Response time (timeout) | up to 60 seconds: no answer by then — the platform closes the connection |
 | Custom domain with HTTPS | yes, the Let's Encrypt certificate is issued automatically — [custom domain](../addresses/custom-domains.md) |
 | Upload your own certificate | not yet — contact [support](../support.md) |
 | Proxy requests to another server (`_redirects` with `200` to an external address) | no: `200` in `_redirects` is only for an [SPA](../addresses/not-found-404.md). `301` and `302` redirects — yes. An app with a server can proxy. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=Proxying%20requests%20to%20an%20external%20address%20with%20_redirects%20rules) |
