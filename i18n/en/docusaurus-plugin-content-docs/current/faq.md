@@ -197,6 +197,15 @@ It's the address of the `cli` environment, where folder uploads and CLI deploys 
 - **Pause** — in the project list press ⋯ on the project card → «Приостановить проект» (Pause project). The site stops opening; files and settings are kept. To bring it back — «Возобновить проект» (Resume project) in the same menu.
 - **Password** — project → «Настройки» (Settings) → «Ограничение доступа» (Access restriction): the site opens only with a login and password.
 
+### How do I rename a project or change its address?
+
+In the dashboard: project → «Настройки» (Settings).
+
+- **«Название проекта» (Project name)** — the name in the project list and the header. The site address doesn't change.
+- **«Адрес проекта» (Project address)** — the `<address>.layero.app` subdomain. The addresses of all branches change with it, and the old name is released: another project can take it. Put the new address wherever the old one is written by hand: OAuth callbacks, webhooks, integrations.
+
+The CLI and MCP can't rename yet.
+
 ### How do I delete a project?
 
 Project → «Настройки» (Settings) → «Удалить проект» (Delete project). Deletion is permanent: all the project's branches and builds are removed. From the CLI — `npx layero@latest projects delete <slug>`.

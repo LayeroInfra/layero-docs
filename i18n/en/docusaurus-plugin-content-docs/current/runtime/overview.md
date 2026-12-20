@@ -101,7 +101,8 @@ rate limits, blocks and logs.
 
 `X-Forwarded-For` is a chain of addresses: the visitor sends the left-hand
 elements, the platform appends the last one. If you read this header, use only
-the last element.
+the last element. If a framework asks how many proxies to trust (trust proxy),
+set one: in Express — `app.set('trust proxy', 1)`.
 
 ### What the platform adds to a Python app
 

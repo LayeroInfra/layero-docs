@@ -22,6 +22,7 @@ description: What Layero supports, what it doesn't and what works with caveats �
 | WebSocket | yes |
 | GPU | no. [need it? tell us](https://docs.layero.ru/en/feedback/?kind=missing_feature&problem=GPU%20for%20apps) |
 | A terminal or SSH into the container | no. Logs — `npx layero@latest logs` |
+| Health check | at startup: `GET /` must answer with a status below 500 within 10 seconds. A custom path can't be set — see [Sleeps when idle](../runtime/lifecycle.md#what-this-means-for-your-code) |
 | A persistent disk (volume) | no: the disk is reset on restart. Data goes to the database, files to storage — see [Files and state](../runtime/stateless.md) |
 
 ## Build and deploy

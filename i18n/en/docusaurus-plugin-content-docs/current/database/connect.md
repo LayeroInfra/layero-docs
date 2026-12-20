@@ -44,7 +44,12 @@ editor keep working, and the tables stay in the database.
 services:
 
 * **Row-level security (RLS) policies don't apply to the project's user.**
-  If your application relies on them, create a separate role with the needed permissions on the «Роли» (Roles) page and connect with it instead.
+  It has no `BYPASSRLS` attribute: after login it acts as the database owner,
+  and the table owner bypasses policies. If your application relies on them,
+  create a separate role with the needed permissions on the «Роли» (Roles)
+  page, put its connection string into a project variable — for example,
+  `DATABASE_URL`, which the platform doesn't touch — and connect with it.
+  Roles are created only in the dashboard: `CREATE ROLE` is closed in the SQL editor.
 * **The application can change the database owner's password.** After that,
   the SQL editor stops connecting until you reset the password in the
   dashboard.
@@ -136,7 +141,7 @@ postgresql://<role>:<password>@db.layero.ru:5432/<database>?sslmode=verify-full&
 ## Who to let in
 
 From outside — from a laptop, from CI, from someone else's hosting — only
-addresses on the database's list can connect: database page → «Настройки» → «Разрешённые адреса» (Settings → Allowed addresses). Your projects' applications on Layero can
+addresses on the database's list can connect: database page → «Настройки» → «Разрешённые адреса» (Settings → Allowed addresses — the allowlist). Your projects' applications on Layero can
 always connect; there's no need to add them to the list.
 
 What the database comes with:

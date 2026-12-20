@@ -31,6 +31,7 @@ While at least one connection is open, such as a WebSocket, the app doesn't free
   process needs the [Always On](./always-on.md) mode.
 - **Up to 60 seconds for a response.** If the app hasn't answered by then, the platform drops the connection. Split long work into parts and keep the progress in the database.
 - **Requests up to 50 MB.** The platform rejects a request with a body over 50 MB with `413 Request Entity Too Large`; the app never gets it. The upload also has to fit into the 60 seconds for a response: a large file over a slow connection may not make it. Let the browser upload large files straight to [Data API storage](../data-api/storage.md).
+- **Startup check (health check).** The app has to open the port from the `PORT` variable within 30 seconds and then answer `GET /` within 10 seconds with any status below 500 — `404` is fine too. On a 5xx or no answer, the start counts as failed: the platform stops the container, the next request starts the app again, and the app log (`npx layero@latest logs --runtime`) gets a line with the reason. A custom check path can't be set. If an API has no home page and `/` answers 500, return any status below 500 on `/`.
 - **The disk is temporary.** Everything the app writes to disk is gone after a restart — see [Files and state](./stateless.md).
 
 ## Next.js with server rendering
