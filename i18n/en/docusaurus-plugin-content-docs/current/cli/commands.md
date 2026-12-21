@@ -78,7 +78,8 @@ In `deploys list` every build shows its source: `cli` — a folder upload,
 | `env set KEY=value …` | set variables, leaves the rest alone |
 | `env unset KEY …` | delete variables |
 | `domains list` | the project's domains |
-| `domains add <domain>` | connect a domain and show the DNS records |
+| `domains add <domain>` | connect a domain and show the DNS records; an apex domain comes with `www` (a 301 redirect), `--no-www` skips it |
+| `domains www <domain> on\|off` | switch the `www` address of an apex domain on or off |
 | `domains verify <domain>` | check DNS now instead of waiting for the background check |
 | `domains primary <domain>` | make the domain primary: the `layero.app` address redirects to it |
 | `domains remove <domain>` | disconnect a domain — **irreversible** |

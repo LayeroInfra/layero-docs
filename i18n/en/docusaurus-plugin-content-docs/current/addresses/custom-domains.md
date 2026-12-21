@@ -41,6 +41,34 @@ redirect).
    You do not have to wait — the «Проверить» (Check) button on the card runs the
    check right away.
 
+## The www address
+
+Together with an apex domain (`my-site.ru`) Layero attaches `www.my-site.ru`.
+It does not serve the site: it redirects to the apex with the path kept (a 301
+redirect). The site keeps one address, and search engines do not see two
+identical copies.
+
+`www` needs one extra record: `CNAME` `www` → `cname.layero.ru`. It needs no
+verification code, and its certificate is issued separately. Until the `www`
+record exists, the apex domain works as usual.
+
+- **In the panel** — the «Подключить также `www.…`» checkbox when adding a
+  domain and the «Адрес с www» switch in the domain settings.
+- **In the CLI** — `layero domains add my-site.ru` attaches both addresses,
+  `--no-www` keeps only the apex. To switch it later:
+  `layero domains www my-site.ru on` (or `off`).
+- **For an agent (MCP)** — `connect_domain` with the `with_www` parameter, on
+  by default.
+
+Do not add `www.my-site.ru` as a separate domain: both addresses would serve
+the same site. If that has already happened, the domain card shows a
+«Показывает тот же сайт» row with a «Сделать перенаправлением» button, and in
+the CLI `layero domains www my-site.ru on` does the same. No new records are
+needed at the registrar.
+
+You can also make the `www` address the main one — with a button in the domain
+settings. The apex domain then becomes the redirect.
+
 ## Which DNS records are needed
 
 Two. The type of the first depends on whether you have an apex domain or a

@@ -750,7 +750,8 @@ CLI упаковал директорию в tar.gz.
 | `env_set` | `env set` | `project`, `keys`, `total` |
 | `env_unset` | `env unset` | `project`, `keys` |
 | `domains` | `domains list` | `project`, `domains` |
-| `domain_added` | `domains add` | `domain`, `domain_id`, `ssl_status`, `records` — записи DNS, которые нужно добавить, `next_action` |
+| `domain_added` | `domains add` | `domain`, `domain_id`, `ssl_status`, `records` — записи DNS, которые нужно добавить, `www?` — адрес с `www`, подключённый как переадресация: `domain`, `redirects_to`, `records`; `agent_hint?`, `next_action` |
+| `domain_www` | `domains www` | `domain`, `www`, `enabled`, `records` — запись для `www`, `next_action` |
 | `domain_verified` | `domains verify` | `domain`, `verified`, `ssl_status`, `checks`, `next_check_at?`, `error?` |
 | `domain_primary` | `domains primary` | `domain` |
 | `domain_removed` | `domains remove` | `domain` |

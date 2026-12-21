@@ -760,7 +760,8 @@ Every event has `ts` and `event`; they aren't repeated below. A `?` after a name
 | `env_set` | `env set` | `project`, `keys`, `total` |
 | `env_unset` | `env unset` | `project`, `keys` |
 | `domains` | `domains list` | `project`, `domains` |
-| `domain_added` | `domains add` | `domain`, `domain_id`, `ssl_status`, `records` — DNS records to add, `next_action` |
+| `domain_added` | `domains add` | `domain`, `domain_id`, `ssl_status`, `records` — DNS records to add, `www?` — the `www` address attached as a redirect: `domain`, `redirects_to`, `records`; `agent_hint?`, `next_action` |
+| `domain_www` | `domains www` | `domain`, `www`, `enabled`, `records` — the record for `www`, `next_action` |
 | `domain_verified` | `domains verify` | `domain`, `verified`, `ssl_status`, `checks`, `next_check_at?`, `error?` |
 | `domain_primary` | `domains primary` | `domain` |
 | `domain_removed` | `domains remove` | `domain` |
