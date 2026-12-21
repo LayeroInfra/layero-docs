@@ -16,7 +16,7 @@ below is how many remain and what to do if the one you need is gone.
 |---|---|
 | the main branch | the last 10 successful builds |
 | a branch with a live preview | the last 3 successful builds |
-| a branch with no preview that hasn't been deployed for 30 days | none |
+| a branch with no preview that hasn't been deployed for 7 days | none |
 
 For a project without a repository, the main environment is `cli`.
 
@@ -32,7 +32,7 @@ builds are deleted. The rule is the same for static sites and
 
 A branch has no live preview if it was deleted, its preview was pushed out
 by others or its build didn't finish. If such a branch hasn't been deployed
-for 30 days, its builds are deleted. To get a build again, push to the branch — Layero builds it again.
+for 7 days, its builds are deleted. To get a build again, push to the branch — Layero builds it again.
 
 Branches with a live preview aren't affected, however long they sit
 unchanged.
