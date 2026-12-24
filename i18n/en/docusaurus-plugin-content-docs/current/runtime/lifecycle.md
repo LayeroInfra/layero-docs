@@ -7,7 +7,7 @@ description: "The default mode of an app with a server: it runs while it's being
 # Sleeps when idle
 
 **In this mode an app with a server runs only while it's being called.** Without requests
-it freezes, then goes to sleep, and the next request wakes it up. The request
+it freezes, then stops, and the next request starts it again. The request
 isn't lost: it waits on the platform and gets a real answer, not an error.
 
 This is the default mode: every new project starts in it. An app that has to
@@ -20,19 +20,22 @@ Both modes and all configurations are on [Modes and resources](./modes.md).
 |---|---|---|
 | Running | requests are coming in | the app's normal speed |
 | Frozen | after about 20 seconds without requests | the app unfreezes in a fraction of a second |
-| Asleep | after 15 minutes without requests, or earlier when the server is short of memory | the app is restored from a snapshot — slower than unfreezing, faster than starting from scratch |
-| Removed from the server | after 48 hours without visitors, on any plan | the app starts from scratch: the slowest case, the time depends on the stack |
+| Stopped | after 15 minutes without requests, or earlier when the server is short of resources | the next request starts the app again, with empty memory and a clean disk. Usually about a second; the time depends on the app |
+
+The app can also be restarted under load — when the platform is updated or server
+resources are rebalanced. **Process memory and the app's disk live no longer than one
+run**: keep everything that has to survive a restart in the database.
 
 While at least one connection is open, such as a WebSocket, the app doesn't freeze.
 
 ## What this means for your code
 
-- **Background tasks stop together with the app.** While the app is frozen or asleep, timers, schedulers (`node-cron`, APScheduler) and long-polling bots stop until the next request. A bot or worker that needs a constantly running
+- **Background tasks stop together with the app.** While the app is frozen or stopped, timers, schedulers (`node-cron`, APScheduler) and long-polling bots stop until the next request. A bot or worker that needs a constantly running
   process needs the [Always On](./always-on.md) mode.
 - **Up to 60 seconds for a response.** If the app hasn't answered by then, the platform drops the connection. Split long work into parts and keep the progress in the database.
 - **Requests up to 50 MB.** The platform rejects a request with a body over 50 MB with `413 Request Entity Too Large`; the app never gets it. The upload also has to fit into the 60 seconds for a response: a large file over a slow connection may not make it. Let the browser upload large files straight to [Data API storage](../data-api/storage.md).
 - **Startup check (health check).** The app has to open the port from the `PORT` variable within 30 seconds and then answer `GET /` within 10 seconds with any status below 500 — `404` is fine too. On a 5xx or no answer, the start counts as failed: the platform stops the container, the next request starts the app again, and the app log (`npx layero@latest logs --runtime`) gets a line with the reason. A custom check path can't be set. If an API has no home page and `/` answers 500, return any status below 500 on `/`.
-- **The disk is temporary.** Everything the app writes to disk is gone after a restart — see [Files and state](./stateless.md).
+- **Disk and memory last for one run.** Everything the app keeps in memory and writes to disk is gone when it stops: after 15 minutes without requests, sometimes earlier. Sessions, carts, counters, uploaded files and writable SQLite won't survive even a lunch break. Keep state in the database — see [Files and state](./stateless.md).
 
 ## Next.js with server rendering
 
@@ -62,6 +65,6 @@ Pro, by the hour from the organization's balance.
 
 ## What it costs
 
-App time is counted in GB·h: the time the app isn't asleep times the memory
-of its configuration. Frozen time counts, sleep time doesn't. Hours in the Always On mode don't count toward GB·h — the mode is paid for separately. Limits and prices are on
+App time is counted in GB·h: the time the app is running times the memory
+of its configuration. Frozen time counts, time after it stops doesn't. Hours in the Always On mode don't count toward GB·h — the mode is paid for separately. Limits and prices are on
 [Usage and limits](../billing/usage.md#apps).

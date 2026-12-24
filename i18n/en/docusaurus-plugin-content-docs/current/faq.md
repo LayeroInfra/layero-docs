@@ -110,7 +110,7 @@ In the default mode, background tasks stop together with the app. For a long-pol
 
 ### Files and SQLite disappear after a new build
 
-The app's disk is temporary: whatever the app writes to disk is lost on restart and after a new build. Keep data in a [database](./database/index.md) and uploaded files in [file storage](./data-api/storage.md). Details — [Files and state](./runtime/stateless.md).
+The app is ephemeral: whatever it keeps in memory and writes to disk is lost when it stops — after 15 minutes without requests, sometimes earlier — and after a new build. Keep data in a [database](./database/index.md) and uploaded files in [file storage](./data-api/storage.md). Details — [Files and state](./runtime/stateless.md).
 
 ### How many resources does an app get?
 
@@ -118,7 +118,7 @@ On Free an app gets 0.25 CPU and 256 MB of memory, on Pro — 0.5 CPU and 1 GB. 
 
 ### Is there a persistent disk (volume)?
 
-No. An app's disk is temporary: everything the app writes is lost after a new build and after a long idle period. A persistent volume can't be attached. Keep data in the [database](./database/index.md) and files in [Data API storage](./data-api/storage.md). More in [Files and state](./runtime/stateless.md).
+No. An app's disk is temporary: everything the app writes is lost when the app stops — after 15 minutes without requests, sometimes earlier — and after a new build. A persistent volume can't be attached. Keep data in the [database](./database/index.md) and files in [Data API storage](./data-api/storage.md). More in [Files and state](./runtime/stateless.md).
 
 ### What is the app response timeout?
 
