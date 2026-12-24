@@ -1,0 +1,8 @@
+{
+  "label": "CI Runners",
+  "position": 5.8,
+  "className": "menu-beta",
+  "customProps": {
+    "beta": true
+  }
+}

@@ -86,5 +86,9 @@
   "sidebar.docsSidebar.category.Команды и интеграции.link.generated-index.description": {
     "message": "Organizations and teams, member roles and permissions, the GitHub App.",
     "description": "The generated-index page description for category Команды и интеграции in sidebar docsSidebar"
+  },
+  "sidebar.docsSidebar.category.CI Runners": {
+    "message": "CI Runners",
+    "description": "The label for category 'CI Runners' in sidebar 'docsSidebar'"
   }
 }
