@@ -53,3 +53,5 @@ jobs:
 - Layero polls GitVerse for new jobs, so a job starts a few seconds later.
 - To see why a job was stopped, open the Layero dashboard: the reason is not shown on
   the GitVerse commit.
+- Jobs from fork pull requests don't run: code from a fork could get access to the
+  runner. Move the branch to your own repository.

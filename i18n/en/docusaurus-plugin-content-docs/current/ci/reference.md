@@ -33,8 +33,14 @@ The internet is open. Private addresses and port 25 are closed: send email throu
 
 ## Cache
 
-The `actions/cache` step works as usual. Docker layers are sometimes kept between jobs
-of the same branch, but don't rely on it: the next job may land on a new server.
+The `actions/cache` step works as usual. Docker layers are not kept between jobs:
+every job starts with a clean Docker, so no one else's code can end up in your build.
+To speed up image builds, keep the cache in a registry:
+
+```bash
+docker buildx build --cache-from type=registry,ref=REGISTRY/app:cache \
+  --cache-to type=registry,ref=REGISTRY/app:cache,mode=max .
+```
 
 ## If the server is reclaimed
 
