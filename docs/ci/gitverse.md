@@ -47,6 +47,28 @@ jobs:
       - run: docker build -t app:${{ github.sha }} .
 ```
 
+## Python и Go
+
+Замените шаги задачи `test`. Python есть на раннере, Go запускается из образа.
+
+```yaml
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('**/requirements.txt') }}
+      - run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python -m pytest
+```
+
+```yaml
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v3
+        with:
+          path: ~/go
+          key: go-${{ hashFiles('**/go.sum') }}
+      - run: docker run --rm -v "$PWD:/app" -v "$HOME/go:/go" -w /app golang:1.23 go test ./...
+```
+
 ## Отличия от GitHub
 
 - Репозитории подключаются по одному.
