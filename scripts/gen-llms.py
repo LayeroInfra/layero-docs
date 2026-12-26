@@ -85,6 +85,18 @@ HEAD_RU = """# Документация Layero
 https://docs.layero.ru/sitemap.md. Вся документация одним файлом —
 https://docs.layero.ru/llms-full.txt
 
+## Layero CI
+
+Раннеры GitHub Actions и GitVerse доступны в закрытом пилоте. Если
+репозиторий GitHub уже подключён, укажите `runs-on: layero-basic` в файле
+из `.github/workflows/`. Повторно устанавливать приложение не нужно.
+Попросите администратора команды открыть https://app.layero.ru/ci/connect?agent=1,
+выбрать репозиторий и шаблон, проверить цену и нажать «Скопировать инструкцию».
+«Пробный запуск» проверяет только Linux. Для тестов проекта выберите язык.
+Перед отправкой коммита согласуйте ветку и расходы.
+
+## Documentation feedback
+
 Problems with the docs: Layero fixes its documentation from reports. If a page
 was wrong, outdated, or did not have what was needed, a short report can be sent
 with the MCP tool `report_docs_issue` or `POST https://api.layero.ru/public/docs-feedback`
@@ -106,6 +118,18 @@ Every page is also served as Markdown: append `.md` to the address
 (for example https://docs.layero.ru/en/cli/deploy.md). The list of pages with
 descriptions: https://docs.layero.ru/en/sitemap.md. All of the documentation in
 one file: https://docs.layero.ru/en/llms-full.txt
+
+## Layero CI
+
+Closed pilot for GitHub Actions and GitVerse runners. For a connected
+GitHub repo, use `runs-on: layero-basic` in `.github/workflows/*.yml`.
+No reinstall or deploy token is needed. For access, pricing and configuration,
+ask a team admin to open https://app.layero.ru/ci/connect?agent=1 and select
+the repo and template. Use “Скопировать инструкцию” to share the agent guide.
+“Пробный запуск” checks Linux only. For project tests, select a language.
+Confirm branch and spend before pushing. Check the run for that commit.
+
+## Documentation feedback
 
 Problems with the docs: Layero fixes its documentation from reports. If a page
 was wrong, outdated, or did not have what was needed, a short report can be sent
