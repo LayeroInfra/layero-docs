@@ -20,7 +20,7 @@ description: Invite a friend, activate ₽500 in signup credits, earn ₽500 on 
 1. Select the organization that should receive the reward. Open **Реферальная программа** (Referral program) in its settings.
 2. If there is no link yet, the owner accepts the [referral offer](https://layero.ru/referral-terms) and clicks **Получить ссылку** (Get your link).
 3. Click **Поделиться** (Share) and choose an app. Layero passes the invitation text and URL to the app. Check that the URL is included before sending. If native sharing is unavailable, Layero copies the invitation. If the browser blocks clipboard access, select and copy the text manually.
-4. To send just the URL, use the copy icon. Use the QR icon to display the code or download it as a PNG.
+4. To send just the URL, use the copy icon.
 
 Each organization has its own link. Members with access to the program can share an existing link. Only owners can see the balance, statistics and history or use the rewards. If the section is missing, check the selected organization and your role. The program must be enabled for the organization, which must use balance billing.
 
@@ -66,8 +66,8 @@ Payouts are available to self-employed recipients under Russia's professional in
 
 1. Once at least **₽3,000** is available, click **Вывести** (Withdraw). Six qualifying friends earn you ₽3,000 if you have not used any rewards.
 2. Enter a whole-ruble amount, recipient type, full name or registered company name, tax ID (ИНН), bank identification code (БИК) and your own RUB bank account number. An ООО also provides its registration reason code (КПП). A card number is not accepted.
-3. Review the details and terms. Read the [separate consent for payout data](https://layero.ru/referral-consent-v1). Details are transmitted via Telegram for review. If you prefer not to provide this information, you can convert the reward to credits instead.
-4. Click **Продолжить** (Continue), review the summary, then click **Подать заявку** (Submit request). The amount is reserved. Each organization can have one open request at a time.
+3. Tick the [payout data consent](https://layero.ru/referral-consent-v1) checkbox. During review, staff with access to the private Telegram topic (UAE) can see the recipient's email and bank details. You can convert the reward to credits instead if you prefer not to share this information.
+4. Click **Продолжить** (Continue) and review the amount and bank details. Clicking **Подать заявку** (Submit request) confirms the details and your eligibility under the [offer](https://layero.ru/referral-terms). The amount is reserved. Each organization can have one open request at a time.
 
 An operator verifies the recipient and bank details, then makes the transfer manually. Individual entrepreneurs and companies agree on supporting documents with the operator before payment. Self-employed recipients must provide a receipt from «Мой налог» after payment. Contact [support](mailto:support@layero.ru) for assistance.
 
