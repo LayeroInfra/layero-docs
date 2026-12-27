@@ -22,9 +22,9 @@ description: Invite a friend, activate ₽500 in signup credits, earn ₽500 on 
 3. Click **Поделиться** (Share) and choose an app. Layero passes the invitation text and URL to the app. Check that the URL is included before sending. If native sharing is unavailable, Layero copies the invitation. If the browser blocks clipboard access, select and copy the text manually.
 4. To send just the URL, use the copy icon.
 
-Each organization has its own link. Members with access to the program can share an existing link. Only owners can see the balance, statistics and history or use the rewards. If the section is missing, check the selected organization and your role. The program must be enabled for the organization, which must use balance billing.
+Each organization has its own link. Members with access to the program can share an existing link. Owners and team administrators with equivalent financial permissions can view statistics, manage the balance and use rewards. If the section is missing, check the selected organization and your role. The program must be enabled for the organization, which must use balance billing.
 
-The link opens the regular signup page. It does not grant team membership or access to projects. Send it only to people who want an invitation. Do not send spam, invite yourself or create duplicate accounts.
+The link opens the regular signup page. It does not grant team membership or access to projects. Send it only to people who want an invitation. Do not send spam, invite yourself or create duplicate accounts. Before placing an ad, check the [program terms](https://layero.ru/referral-terms#section-2) for platform restrictions, labeling and reporting requirements.
 
 If you joined the pilot, your referral link keeps working. Your history and rewards stay intact. You accept the public offer when you submit your first payout request. Unused pilot rewards count toward the minimum payout.
 
@@ -64,12 +64,14 @@ Conversions cannot be reversed. Credits last **365 days from conversion** and ca
 
 ## Request a bank payout
 
-Payouts are available to self-employed recipients under Russia's professional income tax regime (НПД), individual entrepreneurs (ИП) and limited liability companies (ООО). Other users can convert rewards to credits. Signup credits and converted credits cannot be withdrawn.
+Payouts are available to self-employed recipients under Russia's professional income tax regime (НПД), individual entrepreneurs (ИП) and limited liability companies (ООО). Other users can convert rewards to credits. Signup credits and rewards converted to credits cannot be withdrawn, even before activation.
+
+If **Вывести** (Withdraw) is unavailable, hover over the button or tap it on your phone to see why. You may have insufficient funds or an open request.
 
 1. Once at least **₽3,000** is available, click **Вывести** (Withdraw). Six qualifying friends earn you ₽3,000 if you have not used any rewards.
 2. Enter a whole-ruble amount, recipient type, full name or registered company name, tax ID (ИНН), bank identification code (БИК) and your own RUB bank account number. An ООО also provides its registration reason code (КПП). A card number is not accepted.
 3. Tick the [payout data consent](https://layero.ru/referral-consent-v1) checkbox. See the [referral offer](https://layero.ru/referral-terms#section-5) for details about data transfers. You can convert the reward to credits instead if you prefer not to share this information.
-4. Click **Продолжить** (Continue) and review the amount and bank details. Clicking **Подать заявку** (Submit request) confirms the details and your eligibility under the [offer](https://layero.ru/referral-terms). The amount is reserved. Each organization can have one open request at a time.
+4. Click **Продолжить** (Continue) and review the amount and bank details. Clicking **Подать заявку** (Submit request) accepts the [offer](https://layero.ru/referral-terms) and confirms the details and your eligibility. The amount is reserved. Each organization can have one open request at a time.
 
 An operator verifies the recipient and bank details, then makes the transfer manually. Individual entrepreneurs and companies agree on supporting documents with the operator before payment. Self-employed recipients must provide a receipt from «Мой налог» after payment. Contact [support](mailto:support@layero.ru) for assistance.
 
@@ -80,6 +82,16 @@ An operator verifies the recipient and bank details, then makes the transfer man
 | Выплачено (Paid) | The operator confirmed the transfer. Posting time depends on the bank |
 | Отменено or Отклонено (Cancelled or rejected) | The reservation is released. Check the available balance and any rejection reason before submitting again |
 
-Emails about signups, rewards and payouts follow your notification settings. Check the current status in the panel. When contacting support, include the organization and invitation or request ID. Do not send full bank details, passwords or SMS codes.
+If your details or status change, cancel the pending request. If the review has started, contact support. The amount stays reserved while the operator checks the transfer with the bank. Wait for a decision on the existing request.
+
+## Email notifications
+
+- Your friend receives an email about their signup gift.
+- The referring organization receives emails when a friend signs up and when they first pay for Pro.
+- The applicant receives an email when the payout is confirmed or the request is rejected.
+
+Check the panel for credit conversions, reward reversals or reinstatements, submitted requests, reviews in progress and cancellations. These events do not generate emails.
+
+When contacting support, include the organization and invitation or request ID. Do not send full bank details, passwords or SMS codes.
 
 [Referral offer](https://layero.ru/referral-terms) · [Service offer](https://layero.ru/offer) · [Referral data processing](https://layero.ru/referral-privacy)
