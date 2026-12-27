@@ -26,7 +26,7 @@ Each organization has its own link. Members with access to the program can share
 
 The link opens the regular signup page. It does not grant team membership or access to projects. Send it only to people who want an invitation. Do not send spam, invite yourself or create duplicate accounts.
 
-If your organization joined the pilot, you will see **Обновились условия программы** (Program terms have changed). You can still view your history and convert rewards to credits. To resume invitations, review the offer, check the box and click **Принять условия** (Accept terms). Your original link will work again. The entire available balance counts towards the payout minimum, including pilot rewards. Rewards already converted to credits cannot be withdrawn.
+If you joined the pilot, your referral link keeps working. Your history and rewards stay intact. You accept the public offer when you submit your first payout request. Unused pilot rewards count toward the minimum payout.
 
 ## Claim your signup credits
 
