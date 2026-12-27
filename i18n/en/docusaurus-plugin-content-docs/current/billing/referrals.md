@@ -66,7 +66,7 @@ Payouts are available to self-employed recipients under Russia's professional in
 
 1. Once at least **₽3,000** is available, click **Вывести** (Withdraw). Six qualifying friends earn you ₽3,000 if you have not used any rewards.
 2. Enter a whole-ruble amount, recipient type, full name or registered company name, tax ID (ИНН), bank identification code (БИК) and your own RUB bank account number. An ООО also provides its registration reason code (КПП). A card number is not accepted.
-3. Tick the [payout data consent](https://layero.ru/referral-consent-v1) checkbox. During review, staff with access to the private Telegram topic (UAE) can see the recipient's email and bank details. You can convert the reward to credits instead if you prefer not to share this information.
+3. Tick the [payout data consent](https://layero.ru/referral-consent-v1) checkbox. See the [referral offer](https://layero.ru/referral-terms#section-5) for details about data transfers. You can convert the reward to credits instead if you prefer not to share this information.
 4. Click **Продолжить** (Continue) and review the amount and bank details. Clicking **Подать заявку** (Submit request) confirms the details and your eligibility under the [offer](https://layero.ru/referral-terms). The amount is reserved. Each organization can have one open request at a time.
 
 An operator verifies the recipient and bank details, then makes the transfer manually. Individual entrepreneurs and companies agree on supporting documents with the operator before payment. Self-employed recipients must provide a receipt from «Мой налог» after payment. Contact [support](mailto:support@layero.ru) for assistance.
