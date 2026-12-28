@@ -27,6 +27,8 @@ Auto top-up is set up by the organization owner. When it's off, we don't
 charge the card, but the subscription still renews from the balance when
 there's enough money on it.
 
+You can earn ₽500 on a separate referral balance when a friend first pays for Pro. [Learn how to activate signup credits and use referral rewards](./referrals.md).
+
 ## How Pro renews
 
 Pro renews on the day the paid period ends. Three days before, an email
