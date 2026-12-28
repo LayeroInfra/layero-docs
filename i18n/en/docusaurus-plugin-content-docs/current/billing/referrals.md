@@ -73,7 +73,7 @@ If **Вывести** (Withdraw) is unavailable, hover over the button or tap it
 3. Tick the [payout data consent](https://layero.ru/referral-consent-v1) checkbox. See the [referral offer](https://layero.ru/referral-terms#section-5) for details about data transfers. You can convert the reward to credits instead if you prefer not to share this information.
 4. Click **Продолжить** (Continue) and review the amount and bank details. Clicking **Подать заявку** (Submit request) accepts the [offer](https://layero.ru/referral-terms) and confirms the details and your eligibility. The amount is reserved. Each organization can have one open request at a time.
 
-An operator verifies the recipient and bank details, then makes the transfer manually. Individual entrepreneurs and companies agree on supporting documents with the operator before payment. Self-employed recipients must provide a receipt from «Мой налог» after payment. Contact [support](mailto:support@layero.ru) for assistance.
+Within **7 business days of submission**, we review your request and, if approved, send the payment to your bank. If we decline the request, we explain why within the same period. Your bank determines when the funds arrive. Individual entrepreneurs and companies agree on supporting documents with the operator before payment. Self-employed recipients must provide a receipt from «Мой налог» after payment. Contact [support](mailto:support@layero.ru) for assistance.
 
 | Status | What it means |
 | --- | --- |
