@@ -39,7 +39,7 @@ Active credits are spent before money. Activation is irreversible. Credits expir
 
 ## When you earn the reward
 
-Your friend must keep [Pro](./plans.md) in their first personal organization for **30 consecutive days** starting with the paid period. The same wait applies to monthly and annual plans. No renewal is required. Turning off auto-renewal is fine if Pro stays active for all 30 days.
+Your friend must keep [Pro](./plans.md) in their first personal organization for **30 consecutive days** starting with the paid period. The same wait applies to monthly and annual plans. Turning off auto-renewal is fine if Pro stays active for all 30 days.
 
 At least part of the price must be paid with money. For example, your friend can use ₽500 in credits and pay ₽490 for the first month of Pro. You immediately see ₽500 marked **К начислению** (Pending) with a scheduled date. You cannot convert or withdraw this amount until it is credited.
 
