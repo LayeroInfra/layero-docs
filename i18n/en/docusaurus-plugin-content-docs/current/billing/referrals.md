@@ -79,7 +79,7 @@ Within **7 business days of submission**, we review your request and, if approve
 | --- | --- |
 | Ожидает проверки (Pending) | You can click **Отменить** (Cancel) and confirm before the review begins |
 | В работе (In progress) | The operator has started the review. Contact support to correct details |
-| Выплачено (Paid) | The operator confirmed the transfer. Posting time depends on the bank |
+| Отправлено (Sent) | The operator confirmed the transfer. Posting time depends on the bank |
 | Отменено or Отклонено (Cancelled or rejected) | The reservation is released. Check the available balance and any rejection reason before submitting again |
 
 If your details or status change, cancel the pending request. If the review has started, contact support. The amount stays reserved while the operator checks the transfer with the bank. Wait for a decision on the existing request.
