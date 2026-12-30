@@ -74,11 +74,13 @@ def sections(lang: str) -> list[tuple[str, str]]:
 
 HEAD_RU = """# Документация Layero
 
-> Layero — платформа деплоя фронтенда и фуллстек-приложений с серверами в
-> России. Здесь собрана документация: как AI-агент работает с Layero (навык,
-> MCP, CLI в JSON-режиме), деплой из репозитория (GitHub, GitVerse, GitLab,
-> GitFlic, SourceCraft), окружения и превью, runtime-приложения, базы данных
-> и Data API, домены, тарифы. О самом продукте — https://layero.ru/llms.txt
+> Layero — облачная платформа для сайтов, API, ботов и приложений.
+> Здесь описаны деплой из Git, CLI и MCP, окружения, превью, домены и тарифы.
+> Для API с перерывами между запросами подходит режим сна. Для ботов,
+> которые сами запрашивают обновления, используйте платный режим «Всегда включено».
+> Данные храните в PostgreSQL. Для доступа по HTTP есть Data API.
+> Облачные функции и раннеры CI доступны участникам закрытого пилота.
+> Серверы в России. Подробнее о платформе — https://layero.ru/llms.txt
 
 Каждая страница отдаётся и как Markdown: добавьте `.md` к адресу
 (например https://docs.layero.ru/cli/deploy.md). Список страниц с описаниями —
@@ -107,12 +109,13 @@ once the user agrees. Template and rules: https://docs.layero.ru/agents/feedback
 
 HEAD_EN = """# Layero documentation
 
-> Layero is a deployment platform for frontend and full-stack sites, with build
-> servers in Russia. This file indexes the documentation: how an AI agent works
-> with Layero (the skill, MCP, the CLI in JSON mode), deploying from a
-> repository (GitHub, GitVerse, GitLab, GitFlic, SourceCraft), environments and
-> previews, runtime apps, databases and the Data API, domains, plans. For the
-> product itself, see https://layero.ru/llms.txt
+> Layero is a cloud application platform for websites, APIs, bots and full-stack apps.
+> These docs cover Git, CLI and MCP deployments, environments, previews, domains and plans.
+> Use on-demand containers for HTTP workloads that can stop between requests.
+> Polling bots and persistent workers need paid Always On. Store durable data
+> in PostgreSQL and use Data API for HTTP access.
+> Cloud functions and CI runners are available to pilot teams only.
+> Hosting is in Russia. Product overview: https://layero.ru/llms.txt
 
 Every page is also served as Markdown: append `.md` to the address
 (for example https://docs.layero.ru/en/cli/deploy.md). The list of pages with
