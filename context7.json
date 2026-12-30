@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Layero",
+  "description": "Layero is a cloud platform for deploying websites, APIs, bots and background workers from Git, the CLI or AI coding agents via MCP. It runs Node.js, Python and Dockerfile projects on demand or in always-on containers. Layero provides PostgreSQL, a Data API, user authentication, file storage, branch previews and GitHub Actions integration.",
+  "folders": [
+    "i18n/en/docusaurus-plugin-content-docs/current"
+  ],
+  "excludeFiles": [
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md"
+  ]
+}
