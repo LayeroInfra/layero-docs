@@ -1,25 +1,21 @@
-# Layero
-
-> **Layero** — российская платформа хостинга и деплоя фронтенд-приложений.
-> Деплой одной командой `npx layero deploy`, серверы и CDN в России,
-> поддержка **Next.js / Vite / Astro / SvelteKit / Nuxt** и деплой прямо
-> из AI-агентов (**Cursor, Claude Code**).
-
-🌐 **Сайт:** <https://layero.ru>  ·  📚 **Документация:** <https://docs.layero.ru>  ·  📦 **npm:** <https://www.npmjs.com/package/layero>  ·  🧩 **Примеры:** <https://github.com/LayeroInfra/examples>  ·  🤖 **Плагин для Claude Code:** <https://github.com/LayeroInfra/layero-agents>
-
-> ℹ️ Не путать с `layero.com` (магазин WordPress-тем — другая компания).
-
----
-
 # Layero Docs
 
-Пользовательская документация платформы Layero. Сайт построен на
-[Docusaurus](https://docusaurus.io) (TypeScript, classic preset).
+**Layero — облачная платформа для разработки, деплоя и хостинга приложений.**
+В документации вы найдёте инструкции для сайтов, API, ботов и приложений
+с PostgreSQL. Узнайте, как подключить репозиторий, настроить круглосуточную
+работу приложения или поручить деплой ИИ-агенту.
 
-В будущем будет развёрнут на `https://docs.layero.ru` отдельным CDN-ресурсом
-поверх Yandex Object Storage.
+[Документация](https://docs.layero.ru/) · [English](https://docs.layero.ru/en/) · [Примеры](https://github.com/LayeroInfra/examples) · [Навыки и MCP](https://github.com/LayeroInfra/layero-agents)
 
----
+## С чего начать
+
+- [Опубликовать первый проект](https://docs.layero.ru/getting-started/quickstart/)
+- [Выбрать режим работы для API или бота](https://docs.layero.ru/runtime/modes/)
+- [Подключить PostgreSQL](https://docs.layero.ru/database/)
+- [Настроить деплой из GitHub Actions](https://docs.layero.ru/cli/github-actions/)
+
+Сайт работает на [Docusaurus](https://docusaurus.io). Для агентов есть
+[оглавление](https://docs.layero.ru/llms.txt) и [полная документация](https://docs.layero.ru/llms-full.txt).
 
 ## Структура
 
