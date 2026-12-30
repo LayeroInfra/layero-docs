@@ -2,16 +2,23 @@
 sidebar_position: 1
 slug: /
 title: What is Layero
-description: Layero builds and publishes sites and apps on servers in Russia — from a repository, from a folder or by an AI agent. Custom domains, branch previews, server apps, Postgres databases.
+description: Layero is a cloud platform for websites, APIs, bots and full-stack applications. Deploy from Git, a local folder or an AI agent. Connect PostgreSQL and Data API.
 ---
 
 # Layero
 
-**Layero builds and publishes your site or app on servers in Russia.** You
-bring the code — from a repository, from a folder or through an AI agent — and
-the platform builds it and serves it at `<project>.layero.app`.
+**Layero is a cloud platform for building, deploying and hosting applications.**
+Deploy a website, run an API or keep a bot online around the clock.
+Connect a repository, upload a folder or use an AI agent. Layero builds your
+project and gives it an HTTPS address.
 
-## How to publish a site
+- [Choose a runtime](./runtime/modes.md) for your API or background worker.
+- [Create a PostgreSQL database](./database/index.md) and [connect via HTTP](./data-api/index.md).
+- [Deploy from GitHub Actions](./deploys/github-actions.md) after your tests pass.
+
+Cloud functions (TypeScript and Python) and Layero CI runners are currently available to pilot teams only.
+
+## How to deploy a project
 
 - **From a repository.** Connect a repository on GitHub, GitVerse, GitLab,
   GitFlic or SourceCraft. A push to the main branch updates the site; a push
